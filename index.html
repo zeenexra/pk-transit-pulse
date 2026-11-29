@@ -170,6 +170,58 @@
   .city.minor { transform: translateX(4px); }
   .city.major { z-index: 2; }
   .city .lbl.clash { visibility: hidden; }
+  .jpbtn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; font-size: 12.5px; font-weight: 600; border-radius: 8px;
+    background: #FFC857; color: #0b0d0c; border: 0; flex: none; }
+  .jpbtn:hover { background: #ffd77f; }
+  body.jpopen .jpbtn { background: #fff; }
+  #jp { position: absolute; left: 12px; top: var(--jptop, 64px); width: 370px; z-index: 5; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 12px; font-size: 13px; max-height: calc(100% - var(--jptop, 64px) - var(--foot) - var(--ctlh, 120px) - 24px);
+    overflow-y: auto; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  #jp .jhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 15px; }
+  #jp .jl { display: block; color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin: 8px 0 4px; }
+  #jp .jin { display: flex; align-items: center; gap: 6px; }
+  #jp .jin input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: inherit; font: inherit; }
+  #jp .jdot { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex: none; color: #0b0d0c; }
+  #jp .jdot.a { background: #2EE59D; } #jp .jdot.b { background: #FF4D5E; color: #fff; }
+  #jp .jhits { margin: 4px 0 0 26px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  #jp .jhits button { display: block; width: 100%; text-align: left; border: 0; border-radius: 0; background: transparent; padding: 7px 10px; font-size: 13px; }
+  #jp .jhits button:hover { background: rgba(255,255,255,0.08); }
+  #jp .jrow { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 8px; }
+  #jp .jseg { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+  #jp .jseg button { flex: 1; padding: 6px 4px; font-size: 12px; border-radius: 7px; background: transparent; }
+  #jp .jseg button.on { border-color: #FFC857; color: #FFC857; background: rgba(255,200,87,0.1); }
+  #jp input[type=time] { margin-top: 8px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: inherit; font: inherit; color-scheme: dark; }
+  #jp .jmore { margin-top: 8px; } #jp .jmore summary { cursor: pointer; color: var(--dim); font-size: 12px; }
+  #jp .jgo { flex: 1; background: #FFC857; color: #0b0d0c; border: 0; font-weight: 700; padding: 9px; border-radius: 8px; }
+  #jp .jres { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.03); }
+  #jp .jres:hover { border-color: #FFC857; }
+  #jp .jtop { display: flex; justify-content: space-between; align-items: baseline; }
+  #jp .jtop.big { margin: 8px 0 6px; }
+  #jp .jdur { font-size: 20px; font-weight: 700; } #jp .jdur small { font-size: 12px; font-weight: 500; color: var(--dim); }
+  #jp .jtimes { font-variant-numeric: tabular-nums; color: #dfe6e2; }
+  #jp .jlegs { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+  #jp .jarr { color: var(--dim); }
+  #jp .jchip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 5px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  #jp .jchip.walk { background: rgba(255,255,255,0.1); color: #dfe6e2; font-weight: 500; }
+  #jp .jsub, #jp .jdim { color: var(--dim); font-size: 12px; margin-top: 4px; }
+  #jp .jnote { color: var(--dim); font-size: 11px; margin: 10px 0 2px; line-height: 1.45; }
+  #jp .jdeps { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 4px; }
+  #jp .jdep { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  #jp .jdest { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #dfe6e2; }
+  #jp .jin2 { font-weight: 700; color: #FFC857; font-variant-numeric: tabular-nums; }
+  #jp .jsched { font-size: 9.5px; padding: 1px 5px; border-radius: 4px; background: rgba(255,200,87,0.15); color: #FFC857; text-transform: uppercase; letter-spacing: .05em; }
+  #jp .jsteps { list-style: none; margin: 6px 0 0; padding: 0; }
+  #jp .jsteps li { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; }
+  #jp .jsteps .jt { width: 40px; flex: none; font-variant-numeric: tabular-nums; color: #dfe6e2; font-size: 12px; padding-top: 2px; }
+  #jp .jsteps .jbar { width: 5px; align-self: stretch; border-radius: 3px; flex: none; }
+  #jp .jwalk { color: #cfd7d3; }
+  #jp .jlive { margin-top: 4px; font-size: 12px; color: #dfe6e2; }
+  #jp .jcities { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  #jp .jcities button { padding: 5px 10px; font-size: 12.5px; border-radius: 8px; background: transparent; }
+  .jpPin { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 700 13px Inter, Arial, sans-serif;
+    border: 2.5px solid #0b0d0c; box-shadow: 0 2px 10px rgba(0,0,0,0.6); color: #0b0d0c; background: #2EE59D; }
+  .jpPin:last-child { }
+  body.jpick .maplibregl-canvas { cursor: crosshair; }
   .city .lbl.below { position: absolute; left: 50%; top: calc(100% + 2px); transform: translateX(-50%); text-align: center; }
   .city .lbl.above { position: absolute; left: 50%; bottom: calc(100% + 2px); transform: translateX(-50%); text-align: center; }
   .city .lbl.left { position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); text-align: right; }
@@ -210,6 +262,9 @@
     #chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
     #chips button { flex: none; }
     #legend { top: auto; right: 8px; bottom: calc(var(--foot) + var(--ctlh, 120px) + 16px); width: 220px; max-height: 38vh; }
+    #jp { left: 8px; right: 8px; width: auto; max-height: calc(100% - var(--jptop, 64px) - var(--foot) - var(--ctlh, 120px) - 16px); }
+    body.jpopen #legend { display: none; }
+    .jpbtn span { display: none; }
     #ctl { left: 10px; right: 10px; bottom: calc(var(--foot) + 8px); }
     .speeds button { padding: 5px 6px; }
     #note { display: none; }
@@ -236,6 +291,7 @@
     <div id="clock" class="hidden"></div>
     <div id="count"></div>
     <span style="flex:1"></span>
+    <button class="jpbtn" id="btnJP"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6 3a3 3 0 0 0-1 5.8V21h2V8.8A3 3 0 0 0 6 3m12 0a3 3 0 0 0-1 5.8V13h-5v2h5v6h2V8.8A3 3 0 0 0 18 3"/></svg><span class="t" id="btnJPt"></span></button>
     <button class="icb" id="hcol" aria-label="Collapse header">▴</button>
   </div>
   <div class="sub" id="subtitle"></div>
@@ -254,6 +310,7 @@
 
 <div id="legend" class="hidden"></div>
 <div id="panel" class="hidden"></div>
+<div id="jp" class="hidden"></div>
 <div id="card" class="hidden"></div>
 <div id="gmark" class="hidden">Google</div>
 
@@ -521,6 +578,7 @@ const map = new maplibregl.Map({
       net: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
       roads: { type: "geojson", data: { type: "FeatureCollection", features: [] }, maxzoom: 13, buffer: 32, tolerance: 0.4 },
       hw: { type: "geojson", data: { type: "FeatureCollection", features: [] }, maxzoom: 10 },
+      jp: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
     },
     layers: [
       { id: "bg", type: "background", paint: { "background-color": "#0b0d0c" } },
@@ -550,6 +608,12 @@ const map = new maplibregl.Map({
       { id: "hl", type: "line", source: "net", filter: ["==", ["get", "r"], -1],
         layout: { "line-join": "round", "line-cap": "round" },
         paint: { "line-color": "#ffffff", "line-opacity": 0.9, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 2.5, 14, 6] } },
+      { id: "jp-case", type: "line", source: "jp", filter: ["==", ["get", "w"], 0], layout: { "line-join": "round", "line-cap": "round" },
+        paint: { "line-color": "#05070a", "line-opacity": 0.9, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 7, 15, 14] } },
+      { id: "jp-ride", type: "line", source: "jp", filter: ["==", ["get", "w"], 0], layout: { "line-join": "round", "line-cap": "round" },
+        paint: { "line-color": ["get", "col"], "line-width": ["interpolate", ["linear"], ["zoom"], 9, 4, 15, 8] } },
+      { id: "jp-walk", type: "line", source: "jp", filter: ["==", ["get", "w"], 1], layout: { "line-cap": "round" },
+        paint: { "line-color": "#ffffff", "line-width": 3, "line-dasharray": [0.1, 2] } },
     ],
   },
   center: WORLD().center, zoom: WORLD().zoom, minZoom: 3, maxZoom: 17,
@@ -1042,6 +1106,17 @@ function draw() {
       ctx.arc(heads[h], heads[h + 1], Math.min(r, 160 * dpr), 0, TAU); ctx.stroke(); ctx.setLineDash([]);
     }
   }
+  if (JP.trips.size) { // the vehicles of the chosen journey
+    ctx.font = `700 ${11 * dpr}px Inter, Arial, sans-serif`; ctx.textBaseline = "middle"; ctx.textAlign = "center";
+    for (let h = 0; h < heads.length; h += HS) if (JP.trips.has(heads[h + 4])) {
+      const x = heads[h], y = heads[h + 1], rr = 13 * dpr;
+      ctx.strokeStyle = "#FFC857"; ctx.lineWidth = 3 * dpr; ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.stroke();
+      const lab = jt().yourBus, w = ctx.measureText(lab).width + 12 * dpr;
+      ctx.fillStyle = "#FFC857"; ctx.beginPath(); ctx.roundRect(x - w / 2, y - rr - 22 * dpr, w, 17 * dpr, 4 * dpr); ctx.fill();
+      ctx.fillStyle = "#0b0d0c"; ctx.fillText(lab, x, y - rr - 13.5 * dpr);
+    }
+    ctx.textAlign = "start";
+  }
   $("count").innerHTML = t().running(live, liveAll);
 }
 
@@ -1183,7 +1258,7 @@ function updateCtlH() {
   const c = $("ctl"); document.documentElement.style.setProperty("--ctlh", (c ? c.offsetHeight : 120) + "px");
 }
 function initCollapse() {
-  $("hcol").onclick = () => { const on = document.body.classList.toggle("hcol"); $("hcol").textContent = on ? "▾" : "▴"; };
+  $("hcol").onclick = () => { const on = document.body.classList.toggle("hcol"); $("hcol").textContent = on ? "▾" : "▴"; jpPlace(); };
   $("bcol").onclick = () => { const on = document.body.classList.toggle("bcol"); $("bcol").textContent = on ? "▴" : "▾"; updateCtlH(); requestAnimationFrame(drawChart); };
   // everything starts folded so the map is clear; each panel opens with its arrow
   document.body.classList.add("hcol", "lcol", "bcol");
@@ -1322,6 +1397,7 @@ function followStep() {
   if (pos(pats[trips[4 * i + 1]], profs[trips[4 * i + 2]], simT - st, tmp)) map.jumpTo({ center: toLL(tmp[0], tmp[1]) });
 }
 map.on("click", (e) => {
+  if (JP.pick && JX) { jpPickAt(e.lngLat); return; }
   if (!D) return;
   const px = e.point.x * dpr, py = e.point.y * dpr;
   let best = -1, bd = Math.max(18 * dpr, 6 * dpr * map.getZoom() / 2) ** 2;
@@ -1402,6 +1478,8 @@ function applyLang() {
   renderPanel();
   labelMarkers();
   if (CITIES.length) renderChips();
+  $("btnJPt").textContent = jt().plan;
+  if (typeof renderJP === "function") renderJP();
   updateCtlH();
 }
 
@@ -1457,6 +1535,7 @@ async function openCity(key) {
   F.modeOff.clear(); F.sysOff.clear(); F.lineOff.clear(); F.conf = "all"; F.only.clear();
   lineKeyOf = d.routes.map(lineKey);
   decode(d); applyFilters(false);
+  jpPrepare(d); JP.from = JP.to = null; JP.res = []; JP.sel = -1; JP.trips = new Set(); jpDrawMap(); renderJP();
   map.getSource("roads").setData({ type: "FeatureCollection", features: [] });
   loadRoads(key);
   setNetwork(); buildSprites(); setLegend();
@@ -1479,7 +1558,8 @@ async function openCity(key) {
 
 function closeCity() {
   loadSeq++; hideCard();
-  D = null; cityKey = null;
+  D = null; cityKey = null; JX = null;
+  jpReset();
   setNetwork();
   map.getSource("roads").setData({ type: "FeatureCollection", features: [] });
   if (panelTab && panelTab !== "map") openPanel(panelTab);
@@ -1491,8 +1571,476 @@ function closeCity() {
   map.flyTo({ ...WORLD(), duration: 1400 });
 }
 
+// ================================================================== plan a journey (TfL-style)
+// Stop-to-stop planner over the city's modelled timetable (RAPTOR: rounds of "ride one line, then walk
+// to a nearby stop"). Times and vehicle positions come from each line's published frequencies and
+// journey times; there is no GPS feed, so everything is labelled "scheduled".
+const JP = { from: null, to: null, pick: null, when: "now", at: null, maxWalk: 10, pref: "fastest",
+  groups: { mass: true, bus: true, ev: true }, res: [], sel: -1, trips: new Set(), open: false };
+let JX = null;          // per-city index
+const WALK = 1.25;      // m/s on foot
+const WALK_DETOUR = 1.3;
+const XFER = 400;       // longest walk between stops when changing (m)
+const JT = {
+  en: { plan: "Plan a journey", from: "From", to: "To", fromPh: "Stop, station or pick on map", toPh: "Stop, station or pick on map",
+    pickMap: "Pick on map", myLoc: "My location", swap: "Swap", leaving: "Leaving now", leaveAt: "Leave at", arriveBy: "Arrive by",
+    show: "Show me", fastest: "Fastest", fewest: "Fewest changes", leastWalk: "Least walking", walkMax: "Walk at most",
+    go: "Plan my journey", clear: "Clear", modes: "Travel by", mass: "BRT and train", bus: "Buses", ev: "E-bus",
+    walk: "Walk", to2: "to", change: "Change", changes: (n) => n === 0 ? "Direct" : n === 1 ? "1 change" : `${n} changes`,
+    stops: (n) => `${n} stop${n === 1 ? "" : "s"}`, mins: "min", noRes: "No journey found in the next few hours. Try walking further, other transport, or a later time.",
+    pickCity: "Choose a city to plan a journey in", tapMap: (w) => `Tap the map to set your ${w} point`,
+    near: (n) => `Near ${n}`, mapPt: "Point on map", here: "Your location", locErr: "Couldn't get your location.",
+    outCity: "That location is outside this city's network.", deps: (s) => `Departures from ${s}`, depNone: "No departures in the next hour.",
+    towards: "towards", inMin: (m) => m <= 0 ? "due" : `${m} min`, sched: "Scheduled", track: "Track bus", tracking: "Tracking",
+    now: (s) => s, atStop: (s) => `At ${s} now`, between: (a, b) => `Between ${a} and ${b}`, notYet: (t) => `Leaves the terminus at ${t}`,
+    yourBus: "Your bus", board: "Board", alight: "Get off at", arrive: "Arrive", depart: "Leave", walkTo: (m, s) => `Walk ${m} min to ${s}`,
+    liveNote: "Times and positions are from the timetable (no live GPS feed is published for these services).",
+    routeOf: (n) => `${n} min`, back: "Back to options", dest: "Destination",
+    noStop: (v) => `No stop found for "${v}". Try another name or pick on the map.`, needFrom: "Choose where you're starting from.", needTo: "Choose your destination." },
+  ur: { plan: "سفر کی منصوبہ بندی", from: "کہاں سے", to: "کہاں تک", fromPh: "اسٹاپ یا اسٹیشن، یا نقشے پر چنیں", toPh: "اسٹاپ یا اسٹیشن، یا نقشے پر چنیں",
+    pickMap: "نقشے پر چنیں", myLoc: "میرا مقام", swap: "تبدیل", leaving: "ابھی روانگی", leaveAt: "روانگی", arriveBy: "پہنچنا ہے",
+    show: "ترجیح", fastest: "تیز ترین", fewest: "کم تبدیلیاں", leastWalk: "کم پیدل", walkMax: "زیادہ سے زیادہ پیدل",
+    go: "سفر تلاش کریں", clear: "صاف کریں", modes: "سواری", mass: "بی آر ٹی اور ٹرین", bus: "بسیں", ev: "الیکٹرک بس",
+    walk: "پیدل", to2: "تک", change: "تبدیلی", changes: (n) => n === 0 ? "براہ راست" : `${n} تبدیلیاں`,
+    stops: (n) => `${n} اسٹاپ`, mins: "منٹ", noRes: "اگلے چند گھنٹوں میں کوئی سفر نہیں ملا۔ زیادہ پیدل، دوسری سواری یا بعد کا وقت آزمائیں۔",
+    pickCity: "سفر کے لیے شہر منتخب کریں", tapMap: (w) => `نقشے پر ${w} کا مقام چنیں`,
+    near: (n) => `${n} کے قریب`, mapPt: "نقشے کا مقام", here: "آپ کا مقام", locErr: "آپ کا مقام نہیں ملا۔",
+    outCity: "یہ مقام اس شہر کے نیٹ ورک سے باہر ہے۔", deps: (s) => `${s} سے روانگیاں`, depNone: "اگلے گھنٹے میں کوئی روانگی نہیں۔",
+    towards: "جانب", inMin: (m) => m <= 0 ? "ابھی" : `${m} منٹ`, sched: "شیڈول", track: "بس دیکھیں", tracking: "دیکھ رہے ہیں",
+    now: (s) => s, atStop: (s) => `ابھی ${s} پر`, between: (a, b) => `${a} اور ${b} کے درمیان`, notYet: (t) => `${t} پر آغاز سے روانہ`,
+    yourBus: "آپ کی بس", board: "سوار ہوں", alight: "اتریں", arrive: "پہنچیں", depart: "روانہ", walkTo: (m, s) => `${m} منٹ پیدل ${s} تک`,
+    liveNote: "اوقات اور مقامات ٹائم ٹیبل سے ہیں (ان سروسز کا لائیو جی پی ایس ڈیٹا شائع نہیں ہوتا)۔",
+    routeOf: (n) => `${n} منٹ`, back: "واپس", dest: "منزل",
+    noStop: (v) => `"${v}" کا کوئی اسٹاپ نہیں ملا۔ دوسرا نام آزمائیں یا نقشے پر چنیں۔`, needFrom: "روانگی کا مقام منتخب کریں۔", needTo: "منزل منتخب کریں۔" },
+};
+const jt = () => JT[LANG] || JT.en;
+
+function jpPrepare(d) {
+  if (!d.stops || !d.pstops) { JX = null; return; }
+  const [ox, oy] = d.origin, k = d.mscale;
+  const sx = new Float64Array(d.stops.length), sy = new Float64Array(d.stops.length);
+  d.stops.forEach((s, i) => { sx[i] = ox + s[2]; sy[i] = oy + s[3]; });
+  const stopPats = d.stops.map(() => []);
+  d.pstops.forEach((ps, p) => ps.forEach((s, i) => stopPats[s].push(p, i)));
+  const patTrips = pats.map(() => []);
+  for (let i = 0; i < trips.length / 4; i++) patTrips[trips[4 * i + 1]].push(i);
+  for (const a of patTrips) a.sort((x, y) => tripStarts[x] - tripStarts[y]);
+  // grid for nearest-stop and transfer walks
+  const G = 250 * k, grid = new Map();
+  const cell = (x, y) => Math.floor(x / G) + ":" + Math.floor(y / G);
+  for (let i = 0; i < sx.length; i++) { const c = cell(sx[i], sy[i]); (grid.get(c) || grid.set(c, []).get(c)).push(i); }
+  const near = (x, y, rad) => { // stops within rad ground metres -> [[stop, metres]]
+    const out = [], r = Math.ceil(rad * k / G), cx = Math.floor(x / G), cy = Math.floor(y / G);
+    for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++)
+      for (const i of grid.get((cx + a) + ":" + (cy + b)) || []) {
+        const m = Math.hypot(sx[i] - x, sy[i] - y) / k;
+        if (m <= rad) out.push([i, m]);
+      }
+    return out.sort((p, q) => p[1] - q[1]);
+  };
+  const xfer = d.stops.map((_, i) => near(sx[i], sy[i], XFER).filter(([j]) => j !== i));
+  // unique searchable names
+  const names = new Map();
+  d.stops.forEach((s, i) => { if (!s[0]) return; const key = s[0].toLowerCase(); if (!names.has(key)) names.set(key, i); });
+  JX = { d, sx, sy, k, stopPats, patTrips, near, xfer, names: [...names.entries()] };
+}
+const stopName = (i) => { const s = JX.d.stops[i]; return (LANG === "ur" && s[1]) ? s[1] : (s[0] || jt().mapPt); };
+const nst = (p) => JX.d.pstops[p].length;
+const arrOff = (prof, i, n) => i === 0 ? prof[0] : prof[Math.min(2 * i - 1, prof.length - 1)];
+const depOff = (prof, i, n) => i === n - 1 ? prof[prof.length - 1] : prof[2 * i];
+const tArr = (ti, i) => tripStarts[ti] + arrOff(profs[trips[4 * ti + 2]], i, nst(trips[4 * ti + 1]));
+const tDep = (ti, i) => tripStarts[ti] + depOff(profs[trips[4 * ti + 2]], i, nst(trips[4 * ti + 1]));
+const walkSec = (m) => Math.round(m * WALK_DETOUR / WALK);
+
+function patAllowed(p) {
+  const r = JX.d.routes[patRoute[p]];
+  return JP.groups[r.group || "bus"] !== false;
+}
+function earliestTrip(p, i, t) {
+  const a = JX.patTrips[p];
+  if (!a.length) return -1;
+  // trips are sorted by start; a stop's offset is roughly the same for every trip of a pattern
+  const off = depOff(profs[trips[4 * a[0] + 2]], i, nst(p));
+  let lo = 0, hi = a.length;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (tripStarts[a[m]] + off + 600 < t) lo = m + 1; else hi = m; }
+  for (let q = Math.max(0, lo - 3); q < a.length; q++) if (tDep(a[q], i) >= t) return a[q];
+  return -1;
+}
+
+// RAPTOR, up to 4 rides. Returns Pareto set of journeys (by arrival time and number of rides)
+function raptor(origin, dest, t0) {
+  const n = JX.d.stops.length, K = 4, INF = 1e12, maxW = JP.maxWalk * 60 * WALK / WALK_DETOUR;
+  const tau = [], lab = [], best = new Float64Array(n).fill(INF);
+  for (let k = 0; k <= K; k++) { tau.push(new Float64Array(n).fill(INF)); lab.push(new Array(n)); }
+  let marked = new Set();
+  const access = origin.stop != null ? [[origin.stop, 0], ...JX.xfer[origin.stop].filter(([, m]) => m <= maxW)] : JX.near(origin.x, origin.y, maxW);
+  for (const [s, m] of access) {
+    const t = t0 + walkSec(m);
+    if (t < tau[0][s]) { tau[0][s] = t; best[s] = Math.min(best[s], t); lab[0][s] = { w: m }; marked.add(s); }
+  }
+  const egress = dest.stop != null ? [[dest.stop, 0], ...JX.xfer[dest.stop].filter(([, m]) => m <= maxW)] : JX.near(dest.x, dest.y, maxW);
+  const egMap = new Map(egress.map(([s, m]) => [s, walkSec(m)]));
+  const out = [];
+  let bestArr = INF;
+  // walking the whole way
+  const direct = Math.hypot(origin.x - dest.x, origin.y - dest.y) / JX.k;
+  if (walkSec(direct) <= 45 * 60) { bestArr = t0 + walkSec(direct); out.push({ k: 0, arr: bestArr, walkOnly: direct }); }
+  for (let k = 1; k <= K && marked.size; k++) {
+    const Q = new Map();
+    for (const s of marked) {
+      const sp = JX.stopPats[s];
+      for (let q = 0; q < sp.length; q += 2) {
+        const p = sp[q], i = sp[q + 1];
+        if (!patVis[p] || !patAllowed(p) || i === nst(p) - 1) continue;
+        if (!Q.has(p) || Q.get(p) > i) Q.set(p, i);
+      }
+    }
+    marked = new Set();
+    for (const [p, i0] of Q) {
+      const ps = JX.d.pstops[p], N = ps.length;
+      let trip = -1, b = -1;
+      for (let i = i0; i < N; i++) {
+        const s = ps[i];
+        if (trip >= 0) {
+          const a = tArr(trip, i);
+          if (a < Math.min(best[s], bestArr)) {
+            tau[k][s] = a; best[s] = a; lab[k][s] = { trip, p, b, e: i }; marked.add(s);
+          }
+        }
+        const need = tau[k - 1][s] + (k > 1 ? 60 : 0);   // a minute to change
+        if (need < INF && (trip < 0 || need <= tDep(trip, i))) {
+          const nt = earliestTrip(p, i, need);
+          if (nt >= 0 && (trip < 0 || tDep(nt, i) < tDep(trip, i))) { trip = nt; b = i; }
+        }
+      }
+    }
+    // walk to nearby stops after riding
+    for (const s of [...marked]) {
+      if (!lab[k][s] || lab[k][s].trip == null) continue;
+      for (const [j, m] of JX.xfer[s]) {
+        const t = tau[k][s] + walkSec(m);
+        if (t < Math.min(best[j], bestArr) && t < tau[k][j]) { tau[k][j] = t; best[j] = t; lab[k][j] = { w: m, from: s }; marked.add(j); }
+      }
+    }
+    // reaching the destination
+    let arrK = INF, at = -1;
+    for (const [s, w] of egMap) if (tau[k][s] < INF && lab[k][s] && tau[k][s] + w < arrK) { arrK = tau[k][s] + w; at = s; }
+    if (at >= 0 && arrK < bestArr) { bestArr = arrK; out.push(rebuild(k, at, tau, lab, origin, dest, t0, egMap.get(at))); }
+  }
+  return out;
+}
+function rebuild(k, s, tau, lab, origin, dest, t0, egressSec) {
+  const legs = [];
+  let walkEnd = egressSec;
+  while (k > 0) {
+    let L = lab[k][s];
+    if (L.w != null && L.from != null) { // transfer walk after a ride
+      legs.unshift({ type: "walk", from: L.from, to: s, sec: walkSec(L.w), m: L.w });
+      s = L.from; L = lab[k][s];
+    }
+    const ps = JX.d.pstops[L.p];
+    legs.unshift({ type: "ride", trip: L.trip, p: L.p, b: L.b, e: L.e, from: ps[L.b], to: ps[L.e], dep: tDep(L.trip, L.b), arr: tArr(L.trip, L.e) });
+    s = ps[L.b]; k--;
+  }
+  const L0 = lab[0][s];
+  const accessM = L0 ? L0.w : 0;
+  if (accessM > 15 || origin.stop !== s) legs.unshift({ type: "walk", from: -1, to: s, sec: walkSec(accessM), m: accessM });
+  if (walkEnd > 0) { const last = legs[legs.length - 1]; legs.push({ type: "walk", from: last.to, to: -2, sec: walkEnd, m: walkEnd * WALK / WALK_DETOUR }); }
+  // leave home just in time for the first ride
+  for (let q = legs.length - 1; q >= 0; q--) if (legs[q].type === "walk" && legs[q].sec < 45 && legs.length > 1) legs.splice(q, 1);
+  const firstRide = legs.find((l) => l.type === "ride");
+  const accessSec = legs[0].type === "walk" ? legs[0].sec : 0;
+  const start = firstRide ? firstRide.dep - accessSec : t0;
+  let arr = start;
+  for (const l of legs) arr = l.type === "ride" ? l.arr : arr + l.sec;
+  return { k: legs.filter((l) => l.type === "ride").length, dep: start, arr, legs, walk: legs.filter((l) => l.type === "walk").reduce((a, l) => a + l.sec, 0) };
+}
+function planJourneys() {
+  if (!JX || !JP.from || !JP.to) return;
+  const t0 = JP.when === "now" ? simT : JP.at;
+  let res;
+  if (JP.when === "arrive") { // latest departure that still arrives in time
+    res = [];
+    for (let back = 30 * 60; back <= 4 * 3600 && !res.length; back += 20 * 60) {
+      res = raptor(JP.from, JP.to, JP.at - back).filter((r) => r.arr <= JP.at);
+    }
+  } else {
+    // the best journey now, then the next few departures after it (like TfL's list of options)
+    res = raptor(JP.from, JP.to, t0);
+    let t = t0;
+    for (let n = 0; n < 3; n++) {
+      const rides = res.filter((r) => r.legs && r.legs.some((l) => l.type === "ride"));
+      const last = rides.reduce((m, r) => Math.max(m, r.legs.find((l) => l.type === "ride").dep), t);
+      if (last <= t) break;
+      t = last + 30;
+      res = res.concat(raptor(JP.from, JP.to, t).filter((r) => !r.walkOnly));
+    }
+    const seen = new Set();
+    res = res.filter((r) => { const sig = r.walkOnly != null ? "walk" : r.legs.map((l) => l.type === "ride" ? l.trip : "w").join(","); if (seen.has(sig)) return false; seen.add(sig); return true; });
+  }
+  res = res.map((r) => r.walkOnly != null ? { k: 0, dep: t0, arr: t0 + walkSec(r.walkOnly), legs: [{ type: "walk", from: -1, to: -2, sec: walkSec(r.walkOnly), m: r.walkOnly }], walk: walkSec(r.walkOnly) } : r);
+  const key = { fastest: (r) => r.arr, fewest: (r) => r.k * 1e6 + r.arr, leastWalk: (r) => r.walk * 10 + r.arr }[JP.pref];
+  JP.res = res.sort((a, b) => key(a) - key(b)).slice(0, 5);
+  if (JP.pref === "fastest") JP.res.sort((a, b) => a.arr - b.arr);
+  JP.sel = -1; JP.trips = new Set(); jpDrawMap(); renderJP();
+}
+
+// ---------- places
+function placeFromStop(i) { return { name: stopName(i), stop: i, x: JX.sx[i], y: JX.sy[i] }; }
+function placeFromLL(lng, lat, name) {
+  const x = lng * TAU / 360 * R, y = R * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+  const nb = JX.near(x, y, 1500);
+  if (!nb.length) { toast(jt().outCity); return null; }
+  return { name: name || jt().near(stopName(nb[0][0])), stop: null, x, y };
+}
+function jpSet(which, pl) {
+  if (!pl) return;
+  JP[which] = pl; JP.pick = null; document.body.classList.remove("jpick");
+  if (JP.from && JP.to) planJourneys(); else { jpDrawMap(); renderJP(); }
+}
+function jpPickAt(ll) { const w = JP.pick; jpSet(w, placeFromLL(ll.lng, ll.lat)); }
+
+// ---------- live (scheduled) status of a trip
+function tripStatus(ti) {
+  const p = trips[4 * ti + 1], ps = JX.d.pstops[p], N = ps.length, J = jt();
+  if (simT < tripStarts[ti]) return J.notYet(fmt(tripStarts[ti]));
+  if (simT > tripEnd[ti]) return "";
+  for (let i = 0; i < N; i++) {
+    const a = tArr(ti, i), dp = tDep(ti, i);
+    if (simT >= a && simT <= dp) return J.atStop(stopName(ps[i]));
+    if (i < N - 1 && simT > dp && simT < tArr(ti, i + 1)) return J.between(stopName(ps[i]), stopName(ps[i + 1]));
+  }
+  return "";
+}
+function departuresAt(stop, horizon) {
+  const out = [], sp = JX.stopPats[stop];
+  for (let q = 0; q < sp.length; q += 2) {
+    const p = sp[q], i = sp[q + 1];
+    if (i === nst(p) - 1 || !patVis[p]) continue;
+    let ti = earliestTrip(p, i, simT);
+    for (let c = 0; c < 3 && ti >= 0; c++) {
+      const t = tDep(ti, i);
+      if (t > simT + horizon) break;
+      out.push({ t, ti, p, i });
+      const a = JX.patTrips[p], idx = a.indexOf(ti);
+      ti = idx >= 0 && idx + 1 < a.length ? a[idx + 1] : -1;
+    }
+  }
+  return out.sort((a, b) => a.t - b.t).slice(0, 10);
+}
+
+// ---------- map drawing for the chosen journey
+let jpMarkers = [];
+function legCoords(l) {
+  if (l.type === "ride") {
+    const pat = pats[l.p], sh = shapes[pat.s];
+    const d0 = pat.ds[Math.max(0, 2 * l.b - 1)], d1 = pat.ds[Math.min(pat.ds.length - 1, Math.max(0, 2 * l.e - 1))];
+    const pts = [], o = [0, 0];
+    ptAt(sh, d0, o, 0); pts.push(toLL(o[0], o[1]));
+    for (let j = 0; j < sh.cum.length; j++) if (sh.cum[j] > d0 && sh.cum[j] < d1) pts.push(toLL(sh.x[j], sh.y[j]));
+    ptAt(sh, d1, o, 0); pts.push(toLL(o[0], o[1]));
+    return pts;
+  }
+  const a = l.from === -1 ? JP.from : l.from >= 0 ? { x: JX.sx[l.from], y: JX.sy[l.from] } : null;
+  const b = l.to === -2 ? JP.to : l.to >= 0 ? { x: JX.sx[l.to], y: JX.sy[l.to] } : null;
+  return a && b ? [toLL(a.x, a.y), toLL(b.x, b.y)] : [];
+}
+function jpDrawMap() {
+  const src = map.getSource("jp");
+  if (!src) return;
+  jpMarkers.forEach((m) => m.remove()); jpMarkers = [];
+  const feats = [];
+  const r = JP.sel >= 0 ? JP.res[JP.sel] : null;
+  if (r) for (const l of r.legs) {
+    const c = legCoords(l);
+    if (c.length < 2) continue;
+    const col = l.type === "ride" ? JX.d.routes[patRoute[l.p]].col || "#FF4D5E" : "#ffffff";
+    feats.push({ type: "Feature", properties: { w: l.type === "walk" ? 1 : 0, col }, geometry: { type: "LineString", coordinates: c } });
+  }
+  src.setData({ type: "FeatureCollection", features: feats });
+  map.setPaintProperty("net", "line-opacity", r ? 0.08 : ["case", ["boolean", ["get", "off"], false], 0.04, ["==", ["get", "e"], 1], 0.55, ["get", "a"]]);
+  for (const [w, pl] of [["A", JP.from], ["B", JP.to]]) {
+    if (!pl) continue;
+    const el = document.createElement("div"); el.className = "jpPin"; el.textContent = w;
+    if (w === "B") { el.style.background = "#FF4D5E"; el.style.color = "#fff"; }
+    jpMarkers.push(new maplibregl.Marker({ element: el }).setLngLat(toLL(pl.x, pl.y)).addTo(map));
+  }
+  if (r) {
+    const all = r.legs.flatMap(legCoords);
+    if (all.length) {
+      const b = all.reduce((bb, p) => [[Math.min(bb[0][0], p[0]), Math.min(bb[0][1], p[1])], [Math.max(bb[1][0], p[0]), Math.max(bb[1][1], p[1])]], [[180, 90], [-180, -90]]);
+      const jp = $("jp").getBoundingClientRect(), wide = innerWidth > 760;
+      const ch = $("ctl").offsetHeight || 100;
+      const pad = wide ? { top: 80, bottom: ch + 40, left: jp.right + 30, right: 320 }
+        : { top: Math.min(jp.bottom + 20, innerHeight * 0.6), bottom: ch + 30, left: 30, right: 30 };
+      map.fitBounds(b, { padding: pad, duration: 900, maxZoom: 15.5 });
+    }
+  }
+}
+
+// ---------- panel
+function legChip(l) {
+  if (l.type === "walk") return `<span class="jchip walk">${WALK_ICON}${Math.max(1, Math.round(l.sec / 60))}</span>`;
+  const r = JX.d.routes[patRoute[l.p]];
+  return `<span class="jchip" style="background:${r.col};color:#0b0d0c">${esc(r.id)}</span>`;
+}
+const WALK_ICON = `<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M13.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4M9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.3 7.3 0 0 0 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6z"/></svg>`;
+function renderJP() {
+  const el = $("jp"), J = jt();
+  if (!JP.open) { el.classList.add("hidden"); return; }
+  el.classList.remove("hidden");
+  if (!D || !JX) {
+    el.innerHTML = `<div class="jhead"><b>${J.plan}</b><button class="icb" id="jpX" aria-label="Close">✕</button></div>
+      <p class="jdim">${J.pickCity}</p><div class="jcities">${CHIP_CITIES.map((k) => CITIES.find((c) => c.key === k)).filter(Boolean)
+        .map((c) => `<button data-k="${c.key}">${esc(LANG === "ur" ? c.name_ur || c.name : c.name)}</button>`).join("")}</div>`;
+    el.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => openCity(b.dataset.k));
+    $("jpX").onclick = () => jpToggle(false);
+    return;
+  }
+  const r = JP.sel >= 0 ? JP.res[JP.sel] : null;
+  let h = `<div class="jhead"><b>${J.plan}</b><button class="icb" id="jpX" aria-label="Close">✕</button></div>`;
+  if (!r) {
+    h += `<div class="jform">
+      <label class="jl">${J.from}</label>
+      <div class="jin"><span class="jdot a">A</span><input id="jpFrom" autocomplete="off" placeholder="${J.fromPh}" value="${esc(JP.from ? JP.from.name : "")}">
+        <button class="icb" id="jpFromMap" title="${J.pickMap}" aria-label="${J.pickMap}">⌖</button></div>
+      <div class="jhits hidden" id="jpFromHits"></div>
+      <div class="jrow"><button class="linkish" id="jpLoc">${J.myLoc}</button><button class="linkish" id="jpSwap">⇅ ${J.swap}</button></div>
+      <label class="jl">${J.to}</label>
+      <div class="jin"><span class="jdot b">B</span><input id="jpTo" autocomplete="off" placeholder="${J.toPh}" value="${esc(JP.to ? JP.to.name : "")}">
+        <button class="icb" id="jpToMap" title="${J.pickMap}" aria-label="${J.pickMap}">⌖</button></div>
+      <div class="jhits hidden" id="jpToHits"></div>
+      <div class="jseg">${[["now", J.leaving], ["leave", J.leaveAt], ["arrive", J.arriveBy]].map(([v, l]) =>
+        `<button data-when="${v}" class="${JP.when === v ? "on" : ""}">${l}</button>`).join("")}</div>
+      ${JP.when !== "now" ? `<input type="time" id="jpTime" value="${fmt(JP.at || simT)}">` : ""}
+      <details class="jmore"><summary>${J.show} · ${J.modes} · ${J.walkMax}</summary>
+        <div class="jseg">${[["fastest", J.fastest], ["fewest", J.fewest], ["leastWalk", J.leastWalk]].map(([v, l]) =>
+          `<button data-pref="${v}" class="${JP.pref === v ? "on" : ""}">${l}</button>`).join("")}</div>
+        <div class="jseg">${[["mass", J.mass], ["bus", J.bus], ["ev", J.ev]].map(([v, l]) =>
+          `<button data-g="${v}" class="${JP.groups[v] ? "on" : ""}">${l}</button>`).join("")}</div>
+        <div class="jseg">${[5, 10, 15, 20].map((m) => `<button data-walk="${m}" class="${JP.maxWalk === m ? "on" : ""}">${m} ${J.mins}</button>`).join("")}</div>
+      </details>
+      <div class="jrow"><button class="jgo" id="jpGo">${J.go}</button><button class="linkish" id="jpClear">${J.clear}</button></div>
+    </div>`;
+    if (JP.from && JP.to) {
+      if (!JP.res.length) h += `<p class="jdim">${J.noRes}</p>`;
+      JP.res.forEach((x, i) => {
+        h += `<button class="jres" data-r="${i}"><div class="jtop"><span class="jdur">${Math.round((x.arr - x.dep) / 60)} <small>${J.mins}</small></span>
+          <span class="jtimes">${fmt(x.dep)} – ${fmt(x.arr)}</span></div>
+          <div class="jlegs">${x.legs.map(legChip).join('<span class="jarr">›</span>')}</div>
+          <div class="jsub">${[x.k ? J.changes(x.k - 1) : "", x.walk >= 60 ? `${J.walk} ${Math.round(x.walk / 60)} ${J.mins}` : ""].filter(Boolean).join(" · ")}</div></button>`;
+      });
+    }
+    if (JP.from && JP.from.stop != null) {
+      const deps = departuresAt(JP.from.stop, 3600);
+      h += `<div class="jdeps"><div class="jl">${J.deps(esc(JP.from.name))} <span class="jsched">${J.sched}</span></div>` +
+        (deps.length ? deps.map((q) => { const rr = JX.d.routes[patRoute[q.p]], ps = JX.d.pstops[q.p];
+          return `<div class="jdep"><span class="jchip" style="background:${rr.col};color:#0b0d0c">${esc(rr.id)}</span>
+            <span class="jdest">${J.towards} ${esc(stopName(ps[ps.length - 1]))}</span><span class="jin2">${J.inMin(Math.round((q.t - simT) / 60))}</span></div>`; }).join("")
+        : `<p class="jdim">${J.depNone}</p>`) + `</div>`;
+    }
+    h += `<p class="jnote">${J.liveNote}</p>`;
+  } else {
+    h += `<button class="linkish" id="jpBack">← ${J.back}</button>
+      <div class="jtop big"><span class="jdur">${Math.round((r.arr - r.dep) / 60)} <small>${J.mins}</small></span><span class="jtimes">${fmt(r.dep)} – ${fmt(r.arr)}</span></div>
+      <ol class="jsteps"><li class="jst"><span class="jt">${fmt(r.dep)}</span><span class="jdot a">A</span><b>${esc(JP.from.name)}</b></li>`;
+    let t = r.dep;
+    for (const l of r.legs) {
+      if (l.type === "walk") {
+        const toN = l.to === -2 ? JP.to.name : stopName(l.to);
+        h += `<li class="jwalk"><span class="jt"></span>${WALK_ICON} ${J.walkTo(Math.max(1, Math.round(l.sec / 60)), esc(toN))} <span class="jdim">· ${Math.round(l.m)} m</span></li>`;
+        t += l.sec;
+      } else {
+        const rr = JX.d.routes[patRoute[l.p]], ps = JX.d.pstops[l.p];
+        const wait = Math.round((l.dep - simT) / 60);
+        h += `<li class="jst"><span class="jt">${fmt(l.dep)}</span><span class="jbar" style="background:${rr.col}"></span>
+          <div><div><span class="jchip" style="background:${rr.col};color:#0b0d0c">${esc(rr.id)}</span> ${J.board} <b>${esc(stopName(l.from))}</b></div>
+          <div class="jdim">${J.towards} ${esc(stopName(ps[ps.length - 1]))} · ${J.stops(l.e - l.b)} · ${Math.round((l.arr - l.dep) / 60)} ${J.mins}</div>
+          <div class="jlive"><span class="jsched">${J.sched}</span> ${J.yourBus}: ${esc(tripStatus(l.trip) || "—")}${wait >= 0 ? ` · ${J.inMin(wait)}` : ""}
+            <button class="linkish" data-track="${l.trip}">${followTrip === l.trip ? J.tracking : J.track}</button></div></div></li>
+          <li class="jst"><span class="jt">${fmt(l.arr)}</span><span class="jbar" style="background:${rr.col}"></span><div>${J.alight} <b>${esc(stopName(l.to))}</b></div></li>`;
+        t = l.arr;
+      }
+    }
+    h += `<li class="jst"><span class="jt">${fmt(r.arr)}</span><span class="jdot b">B</span><b>${esc(JP.to.name)}</b></li></ol><p class="jnote">${J.liveNote}</p>`;
+  }
+  el.innerHTML = h;
+  $("jpX").onclick = () => jpToggle(false);
+  if (r) {
+    $("jpBack").onclick = () => { JP.sel = -1; JP.trips = new Set(); jpDrawMap(); renderJP(); };
+    el.querySelectorAll("[data-track]").forEach((b) => b.onclick = () => {
+      const ti = +b.dataset.track; followTrip = followTrip === ti ? -1 : ti; selTrip = ti;
+      if (followTrip >= 0 && map.getZoom() < 14) map.jumpTo({ zoom: 14.5 }); renderJP(); });
+    return;
+  }
+  const wire = (which) => {
+    const inp = $(which === "from" ? "jpFrom" : "jpTo"), hits = $(which === "from" ? "jpFromHits" : "jpToHits");
+    inp.oninput = () => {
+      const q = inp.value.trim().toLowerCase();
+      if (q.length < 2) { hits.classList.add("hidden"); return; }
+      const m = JX.names.filter(([n]) => n.includes(q)).sort((a, b) => a[0].indexOf(q) - b[0].indexOf(q)).slice(0, 8);
+      hits.innerHTML = m.map(([, i]) => `<button data-s="${i}">${esc(stopName(i))}</button>`).join("");
+      hits.classList.toggle("hidden", !m.length);
+      hits.querySelectorAll("button").forEach((b) => b.onclick = () => jpSet(which, placeFromStop(+b.dataset.s)));
+    };
+    $(which === "from" ? "jpFromMap" : "jpToMap").onclick = () => {
+      JP.pick = which; document.body.classList.add("jpick"); toast(J.tapMap(which === "from" ? J.from : J.to));
+    };
+  };
+  wire("from"); wire("to");
+  $("jpLoc").onclick = () => navigator.geolocation ? navigator.geolocation.getCurrentPosition(
+    (p) => jpSet("from", placeFromLL(p.coords.longitude, p.coords.latitude, J.here)), () => toast(J.locErr), { timeout: 8000 }) : toast(J.locErr);
+  $("jpSwap").onclick = () => { [JP.from, JP.to] = [JP.to, JP.from]; JP.from && JP.to ? planJourneys() : (jpDrawMap(), renderJP()); };
+  el.querySelectorAll("[data-when]").forEach((b) => b.onclick = () => { JP.when = b.dataset.when; if (JP.when !== "now" && !JP.at) JP.at = Math.round(simT / 300) * 300; renderJP(); });
+  const ti = $("jpTime"); if (ti) ti.onchange = () => { const [hh, mm] = ti.value.split(":").map(Number); JP.at = hh * 3600 + mm * 60 + (hh * 3600 < 1800 ? 86400 : 0); };
+  el.querySelectorAll("[data-pref]").forEach((b) => b.onclick = () => { JP.pref = b.dataset.pref; planJourneys(); renderJP(); });
+  el.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => { JP.groups[b.dataset.g] = !JP.groups[b.dataset.g]; renderJP(); });
+  el.querySelectorAll("[data-walk]").forEach((b) => b.onclick = () => { JP.maxWalk = +b.dataset.walk; renderJP(); });
+  // typed text without picking from the list: use the best-matching stop
+  const resolve = (which) => {
+    const v = $(which === "from" ? "jpFrom" : "jpTo").value.trim();
+    if (!v) { JP[which] = null; return false; }
+    if (JP[which] && JP[which].name === v) return true;
+    const q = v.toLowerCase();
+    const m = JX.names.filter(([n]) => n.includes(q)).sort((a, b) => a[0].indexOf(q) - b[0].indexOf(q) || a[0].length - b[0].length)[0];
+    if (!m) { toast(J.noStop(v)); return false; }
+    JP[which] = placeFromStop(m[1]); return true;
+  };
+  const go = () => {
+    const a = resolve("from"), b = resolve("to");
+    if (!JP.from) { toast(J.needFrom); $("jpFrom").focus(); return; }
+    if (!JP.to) { toast(J.needTo); $("jpTo").focus(); return; }
+    if (a && b) planJourneys();
+  };
+  $("jpGo").onclick = go;
+  for (const id of ["jpFrom", "jpTo"]) $(id).onkeydown = (e) => {
+    if (e.key !== "Enter") return;
+    const hits = $(id + "Hits"), first = hits.querySelector("button");
+    if (first && !hits.classList.contains("hidden")) first.click(); else go();
+  };
+  $("jpClear").onclick = () => { JP.from = JP.to = null; JP.res = []; JP.sel = -1; JP.trips = new Set(); jpDrawMap(); renderJP(); };
+  el.querySelectorAll(".jres").forEach((b) => b.onclick = () => {
+    JP.sel = +b.dataset.r; JP.trips = new Set(JP.res[JP.sel].legs.filter((l) => l.type === "ride").map((l) => l.trip));
+    jpDrawMap(); renderJP();
+  });
+}
+function jpToggle(on) {
+  JP.open = on == null ? !JP.open : on;
+  document.body.classList.toggle("jpopen", JP.open);
+  if (!JP.open) { JP.pick = null; document.body.classList.remove("jpick"); }
+  jpPlace(); renderJP(); if (!JP.open) { JP.sel = -1; JP.trips = new Set(); jpDrawMap(); }
+}
+function jpPlace() {
+  const hb = $("head").getBoundingClientRect().bottom;
+  document.documentElement.style.setProperty("--jptop", Math.round(hb + 8) + "px");
+}
+function jpReset() { JP.from = JP.to = null; JP.res = []; JP.sel = -1; JP.trips = new Set(); jpDrawMap(); renderJP(); }
+// refresh the live lines (departures and "your bus") every 15 s of real time
+setInterval(() => { if (JP.open && JX && (JP.sel >= 0 || (JP.from && JP.from.stop != null))) {
+  const ae = document.activeElement; if (ae && ae.tagName === "INPUT") return; renderJP(); } }, 15000);
+
 // ================================================================== boot
-addEventListener("resize", () => { resize(); setCredit(); updateCtlH(); });
+addEventListener("resize", () => { resize(); setCredit(); updateCtlH(); jpPlace(); });
 map.on("load", async () => {
   resize();
   setCredit();
@@ -1503,6 +2051,7 @@ map.on("load", async () => {
   CITIES = cities;
   if (pk) map.getSource("pk").setData(pk);
   addMarkers(); initControls(); initSearch(); initCollapse(); applyLang();
+  $("btnJP").onclick = () => jpToggle();
   setBasemap(bmKey, false);
   const fromHash = () => { const k = location.hash.slice(1); if (k && k !== cityKey) openCity(k); else if (!k && cityKey) closeCity(); };
   addEventListener("hashchange", fromHash); fromHash();
