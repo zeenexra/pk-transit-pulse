@@ -33,7 +33,7 @@ function classify(r){
 }
 const length=r=>Math.max(0,Math.round((r.arr-r.dep)/60));
 function walkText(l){if(!l)return 'No access walk';const m=Math.round((l.m||0)*WALK_DETOUR);return Math.ceil(l.sec/60)+' min · '+m+' m'+(typeof jpLegNetwork==='function'&&jpLegNetwork(l)?' checked':' est.');}
-function resizeMap(){try{map?.resize();if(JP.res?.length)jpDrawMap(false);}catch(e){}}
+function resizeMap(){try{map?.resize();if(JP.res?.length)jpDrawMap(true);}catch(e){}}
 function showMap(on){root.classList.toggle('r16-map-view',!!on);mobile.querySelector('#r16-phone-map').classList.toggle('active',!!on);mobile.querySelector('#r16-phone-plan').classList.toggle('active',!on);requestAnimationFrame(resizeMap);}
 function optionRow(mode,i){
  const rr=i>=0?JP.res[i]:null;
