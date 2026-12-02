@@ -189,3 +189,12 @@ body.ptp-r16-map #r16-map-message{position:fixed;left:50%;bottom:18px;transform:
  body.ptp-r16-map #r16-map-message{display:none}
 }
 @media(min-width:761px){body.ptp-r16-map .r16-mobile-guidance{display:none}}
+
+/* Hide legacy floating controls beneath the new results workbench.
+   Advanced network/settings drawers remain available through Routes/Edit. */
+body.ptp-r16-map.r16-results:not([data-ptp-drawer=menu]) #head,
+body.ptp-r16-map.r16-results:not([data-ptp-drawer=time]) #ctl,
+body.ptp-r16-map.r16-results #foot{display:none!important}
+body.ptp-r16-map.r16-results:not(.r16-edit) #jp{display:none!important}
+body.ptp-r16-map #r16-topbar{font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body.ptp-r16-map.r16-results #r16-panel,body.ptp-r16-map.r16-results #r16-guide{font-family:system-ui,-apple-system,Segoe UI,sans-serif}
