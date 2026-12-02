@@ -21,7 +21,7 @@ $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     throw "Administrator PowerShell required to manage the dedicated PTP IIS website."
 }
-Import-Module WebAdministration -ErrorActionPreference Stop
+Import-Module WebAdministration -ErrorAction Stop
 $site = Get-Website -Name $siteName -ErrorAction Stop
 if ($site.Name -ne $siteName -or -not $site.PhysicalPath.StartsWith($base + "\", [StringComparison]::OrdinalIgnoreCase)) {
     throw "Unexpected PTP IIS configuration; refusing to change it."
