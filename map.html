@@ -1550,7 +1550,7 @@ function renderPanel() {
     const q = routeQuery.trim().toLowerCase();
     const matches = D.routes.map((r, i) => [r, i]).filter(([r]) => !q || r.id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q)
       || (r.name_ur || "").includes(routeQuery.trim()) || r.system.toLowerCase().includes(q));
-    const shown = [...matches.filter(([, i]) => F.only.has(i)), ...matches.filter(([, i]) => !F.only.has(i))].slice(0, 80);
+    const shown = [...matches.filter(([, i]) => F.only.has(i)), ...matches.filter(([, i]) => !F.only.has(i))];
     body = `
       <h4><span class="t">${L.modes}</span></h4>
       <div class="chips">${D.legend.map(([m, en, ur, cols]) => `<button class="chip ${F.modeOff.has(m) ? "off" : "on"}" data-mode="${m}">
