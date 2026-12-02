@@ -1,0 +1,39 @@
+name: PTP R17 | Import credited 4K Pakistan transit photos
+on:
+  push:
+    branches: ['feature/r17-national-ui-preserve-vehicle-tools']
+    paths: ['.github/workflows/r17-images.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.ref == 'refs/heads/feature/r17-national-ui-preserve-vehicle-tools'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python image library
+        run: python3 -m pip install --quiet pillow
+      - name: Download and optimize high resolution photos
+        run: python3 deployment/r17_import_photos.py
+      - name: Check expected images
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s assets/national-islamabad.webp
+          test -s assets/national-lahore.webp
+          test -s assets/national-karachi.webp
+      - name: Commit original licensed photos as optimized WebP
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/national-*.webp
+          if git diff --cached --quiet; then
+            echo 'Photo files are unchanged'
+          else
+            git commit -m 'Add credited 4K-source Pakistan transit photographs for R17'
+            git push origin HEAD:feature/r17-national-ui-preserve-vehicle-tools
+          fi
