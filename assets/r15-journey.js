@@ -139,7 +139,27 @@
   }
   function enhanceResults(){
     const panel=document.getElementById('jp');
-    if(!panel||panel.classList.contains('hidden')||!JP.res?.length||!JP.to)return;
+    if(!panel||panel.classList.contains('hidden')||!JP.to||!JP.from)return;
+    if(!JP.res?.length){
+      if(jpBusy)return;
+      const empty=safeTextNode('section',null,'r15-modes');
+      empty.setAttribute('aria-label','Transport options unavailable for this journey');
+      empty.appendChild(safeTextNode('h3','All transport options'));
+      empty.appendChild(safeTextNode('p','No feasible timetable journey found for this origin, destination and walking limit. Try another time or adjust your preferences.'));
+      const grid=safeTextNode('div',null,'r15-mode-grid');
+      for(const type of types){
+        const b=safeTextNode('button',null,'r15-mode');
+        b.type='button';b.disabled=true;
+        b.appendChild(safeTextNode('span',type.icon,'r15-symbol'));
+        const caption=safeTextNode('span',null);
+        caption.appendChild(safeTextNode('b',type.label));
+        caption.appendChild(safeTextNode('small','No route found'));
+        b.appendChild(caption);grid.appendChild(b);
+      }
+      empty.appendChild(grid);
+      panel.appendChild(empty);
+      return;
+    }
     const section=panel.querySelector('.tfl-section');
     if(section){
       const container=safeTextNode('section',null,'r15-modes');
