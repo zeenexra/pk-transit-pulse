@@ -2,7 +2,7 @@
 # Modes: Check (read-only), Deploy (staging, switch, rollback-on-failure), Rollback.
 # Requires elevated Windows PowerShell. Does not restart IIS or change other sites.
 [CmdletBinding()]
-param([ValidateSet("Check","Deploy","Rollback")][string]$Mode = "Check")
+param([ValidateSet("Check","Deploy","Rollback")][string]$Mode = "Check", [switch]$RestoreExisting)
 $ErrorActionPreference = "Stop"
 $siteName = "PakistanTransitPulse-PTP"
 $stageName = "PakistanTransitPulse-Staging"
@@ -79,12 +79,30 @@ if ($current -ieq $next) {
     Write-Host "Already running the latest approved release."
     exit 0
 }
+$recorded = $null
+if (Test-Path -LiteralPath $stateFile) {
+    $recorded = Get-Content -LiteralPath $stateFile -Raw | ConvertFrom-Json
+    if ($current -ine [string]$recorded.activePath) {
+        Write-Warning "Current PTP root differs from recorded active release. The site may have been rolled back."
+        if ($Mode -eq "Deploy" -and -not $RestoreExisting) {
+            throw "Automatic deployment blocked after a manual rollback or external IIS root change. Inspect deployment-state.json."
+        }
+    }
+}
 if ($Mode -eq "Check") {
-    Write-Host "Release available. Run this script with -Mode Deploy to stage and publish."
+    Write-Host "Release available. Run -Mode Deploy after checking staging and rollback prerequisites."
     exit 0
 }
-if (Test-Path -LiteralPath $next) {
-    throw "Release folder already exists but is not live. Investigate manually instead of overwriting: $next"
+$usingExisting = Test-Path -LiteralPath $next
+if ($usingExisting -and -not $RestoreExisting) {
+    throw "Existing release folder is not live; refusing overwrite. For a verified return after rollback use -Mode Deploy -RestoreExisting."
+}
+if ($RestoreExisting) {
+    if (-not $usingExisting -or -not $recorded -or
+        $next -ine [string]$recorded.activePath -or
+        $current -ine [string]$recorded.previousPath) {
+        throw "RestoreExisting permitted only when restoring the recorded active release after rollback."
+    }
 }
 New-Item -ItemType Directory -Path $releaseDir, $control -Force | Out-Null
 $download = Join-Path $env:TEMP ("ptp-cd-" + [guid]::NewGuid().ToString("N"))
@@ -104,14 +122,96 @@ try {
         foreach ($item in $zip.Entries) {
             $path = $item.FullName.Replace("\","/")
             if ($path.StartsWith("/") -or $path -match '(^|/)\.\.(/|$)' -or
-                $path -notmatch '^(index\.html|map\.html|[a-zA-Z0-9-]+\.json|assets/[a-zA-Z0-9_./-]+)$') {
+                $path -notmatch '^(index\.html|map\.html|[a-zA-Z0-9-]+\.json|assets/[a-zA-Z0-9_./-]+)
+    foreach ($required in @("index.html","map.html","cities.json","lahore.json","assets\home.js","assets\home.css")) {
+        if (-not (Test-Path (Join-Path $next $required))) {
+            throw "Required release file missing: $required"
+        }
+    }
+
+    $webconfig = Join-Path $original "web.config"
+    if (-not (Test-Path $webconfig)) { throw "Original IIS web.config missing: $webconfig" }
+    Copy-Item -LiteralPath $webconfig -Destination (Join-Path $next "web.config")
+    # Create the staging pool before granting rights to its virtual Windows identity.
+    if (-not (Test-Path "IIS:\AppPools\$stagePool")) {
+        New-WebAppPool -Name $stagePool | Out-Null
+        Set-ItemProperty "IIS:\AppPools\$stagePool" -Name managedRuntimeVersion -Value ""
+    }
+    foreach ($pool in @("PakistanTransitPulse-PTP", $stagePool)) {
+        $acl = "IIS AppPool\$($pool):(OI)(CI)(RX)"
+        & icacls.exe $next /grant $acl /T | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "Failed to grant read rights to $pool." }
+    }
+
+    # New staging site is loopback-only; refuse to reuse someone else's binding.
+    $staging = Get-Website -Name $stageName -ErrorAction SilentlyContinue
+    if (-not $staging) {
+        $collision = @(Get-WebBinding | Where-Object { $_.bindingInformation -like "*:18085:*" })
+        if ($collision.Count -gt 0) { throw "Staging port 18085 is in use; refusing to touch it." }
+        New-Website -Name $stageName -IPAddress "127.0.0.1" -Port 18085 -HostHeader "ptp-staging.local" -PhysicalPath $next -ApplicationPool $stagePool | Out-Null
+    } else {
+        $bindings = @(Get-WebBinding -Name $stageName)
+        if ($bindings.Count -ne 1 -or $bindings[0].bindingInformation -ne "127.0.0.1:18085:ptp-staging.local" -or
+            -not $staging.PhysicalPath.StartsWith($base + "\", [StringComparison]::OrdinalIgnoreCase)) {
+            throw "Unexpected staging IIS configuration; refusing to modify."
+        }
+        Set-ItemProperty "IIS:\Sites\$stageName" -Name physicalPath -Value $next
+    }
+    foreach ($path in @("","map.html","cities.json","assets/home.css","assets/home.js")) {
+        Test-PtpHttp "ptp-staging.local" 18085 $path
+    }
+    Write-Host "Local staging checks passed; switching only $siteName." -ForegroundColor Cyan
+
+    $previous = (Get-Website -Name $siteName).PhysicalPath
+    Set-ItemProperty "IIS:\Sites\$siteName" -Name physicalPath -Value $next
+    try {
+        foreach ($path in @("","map.html","cities.json","assets/home.js")) {
+            Test-PtpHttp $hostName 80 $path
+        }
+    } catch {
+        Set-ItemProperty "IIS:\Sites\$siteName" -Name physicalPath -Value $previous
+        Write-Warning "Health checks failed. Restored the previous PTP root."
+        throw
+    }
+    @{ previousPath=$previous; activePath=$next; release=$tag; deployedAt=(Get-Date).ToString("o") } |
+        ConvertTo-Json | Set-Content -LiteralPath $stateFile -Encoding UTF8
+    Write-Host "DEPLOYED SUCCESSFULLY: $tag" -ForegroundColor Green
+    Write-Host "Previous version retained for rollback: $previous"
+} finally {
+    Remove-Item -LiteralPath $download -Recurse -Force -ErrorAction SilentlyContinue
+}
+) {
                 throw "Unsafe or unexpected entry in release ZIP: $path"
             }
         }
+        if ($usingExisting) {
+            # Never overwrite an existing release. Verify each disk file matches the
+            # freshly downloaded and checksum-validated approved release ZIP.
+            $sha256 = [System.Security.Cryptography.SHA256]::Create()
+            try {
+                foreach ($item in $zip.Entries) {
+                    $diskPath = Join-Path $next $item.FullName.Replace("/", "\")
+                    if (-not (Test-Path -LiteralPath $diskPath -PathType Leaf)) {
+                        throw "Existing release is incomplete: $diskPath"
+                    }
+                    $entryStream = $item.Open()
+                    try {
+                        $expectedFile = [BitConverter]::ToString($sha256.ComputeHash($entryStream)).Replace("-","")
+                    } finally { $entryStream.Dispose() }
+                    $actualFile = (Get-FileHash -LiteralPath $diskPath -Algorithm SHA256).Hash
+                    if ($expectedFile -ne $actualFile) {
+                        throw "Existing release differs from approved ZIP: $diskPath"
+                    }
+                }
+            } finally { $sha256.Dispose() }
+            Write-Host "Existing release verified against the approved ZIP." -ForegroundColor Green
+        }
     } finally { $zip.Dispose() }
 
-    New-Item -ItemType Directory -Path $next -Force | Out-Null
-    Expand-Archive -LiteralPath $archive -DestinationPath $next -ErrorAction Stop
+    if (-not $usingExisting) {
+        New-Item -ItemType Directory -Path $next -Force | Out-Null
+        Expand-Archive -LiteralPath $archive -DestinationPath $next -ErrorAction Stop
+    }
     foreach ($required in @("index.html","map.html","cities.json","lahore.json","assets\home.js","assets\home.css")) {
         if (-not (Test-Path (Join-Path $next $required))) {
             throw "Required release file missing: $required"
