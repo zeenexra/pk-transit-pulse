@@ -1,0 +1,31 @@
+name: PTP | Validate and package
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate static files and package
+        run: python3 deployment/ptp_pack.py --output dist/ptp-site.zip
+      - name: Syntax-check homepage JavaScript
+        run: node --check assets/home.js
+      - name: Test ZIP integrity
+        run: unzip -t dist/ptp-site.zip | tail -1
+      - name: Save verified release package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ptp-site
+          path: dist/ptp-site.zip
+          if-no-files-found: error
+          retention-days: 14
