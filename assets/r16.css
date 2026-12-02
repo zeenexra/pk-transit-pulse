@@ -198,3 +198,17 @@ body.ptp-r16-map.r16-results #foot{display:none!important}
 body.ptp-r16-map.r16-results:not(.r16-edit) #jp{display:none!important}
 body.ptp-r16-map #r16-topbar{font-family:system-ui,-apple-system,Segoe UI,sans-serif}
 body.ptp-r16-map.r16-results #r16-panel,body.ptp-r16-map.r16-results #r16-guide{font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+
+/* Post-screenshot fidelity refinements. */
+body.ptp-r16-home .brand{min-width:260px;gap:9px;align-items:center}
+body.ptp-r16-home .brand svg{background:#007e3f;border-radius:12px;padding:6px;box-sizing:border-box;flex:none;width:48px;height:48px}
+body.ptp-r16-home .brand span{white-space:nowrap;font-size:19px;letter-spacing:-.4px;line-height:1.1}
+body.ptp-r16-home .hero-copy p{max-width:375px;margin-top:4px;font-size:15px!important}
+body.ptp-r16-home .planner-hero{bottom:18px}
+@media(max-width:820px){
+body.ptp-r16-home .brand{min-width:0;max-width:200px}
+body.ptp-r16-home .brand svg{width:37px;height:37px;padding:5px}
+body.ptp-r16-home .brand span{font-size:13px;white-space:normal}
+body.ptp-r16-home .planner-hero{bottom:auto}
+body.ptp-r16-home .hero-copy p{font-size:11px!important}
+}
