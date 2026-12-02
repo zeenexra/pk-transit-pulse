@@ -122,65 +122,7 @@ try {
         foreach ($item in $zip.Entries) {
             $path = $item.FullName.Replace("\","/")
             if ($path.StartsWith("/") -or $path -match '(^|/)\.\.(/|$)' -or
-                $path -notmatch '^(index\.html|map\.html|[a-zA-Z0-9-]+\.json|assets/[a-zA-Z0-9_./-]+)
-    foreach ($required in @("index.html","map.html","cities.json","lahore.json","assets\home.js","assets\home.css")) {
-        if (-not (Test-Path (Join-Path $next $required))) {
-            throw "Required release file missing: $required"
-        }
-    }
-
-    $webconfig = Join-Path $original "web.config"
-    if (-not (Test-Path $webconfig)) { throw "Original IIS web.config missing: $webconfig" }
-    Copy-Item -LiteralPath $webconfig -Destination (Join-Path $next "web.config")
-    # Create the staging pool before granting rights to its virtual Windows identity.
-    if (-not (Test-Path "IIS:\AppPools\$stagePool")) {
-        New-WebAppPool -Name $stagePool | Out-Null
-        Set-ItemProperty "IIS:\AppPools\$stagePool" -Name managedRuntimeVersion -Value ""
-    }
-    foreach ($pool in @("PakistanTransitPulse-PTP", $stagePool)) {
-        $acl = "IIS AppPool\$($pool):(OI)(CI)(RX)"
-        & icacls.exe $next /grant $acl /T | Out-Null
-        if ($LASTEXITCODE -ne 0) { throw "Failed to grant read rights to $pool." }
-    }
-
-    # New staging site is loopback-only; refuse to reuse someone else's binding.
-    $staging = Get-Website -Name $stageName -ErrorAction SilentlyContinue
-    if (-not $staging) {
-        $collision = @(Get-WebBinding | Where-Object { $_.bindingInformation -like "*:18085:*" })
-        if ($collision.Count -gt 0) { throw "Staging port 18085 is in use; refusing to touch it." }
-        New-Website -Name $stageName -IPAddress "127.0.0.1" -Port 18085 -HostHeader "ptp-staging.local" -PhysicalPath $next -ApplicationPool $stagePool | Out-Null
-    } else {
-        $bindings = @(Get-WebBinding -Name $stageName)
-        if ($bindings.Count -ne 1 -or $bindings[0].bindingInformation -ne "127.0.0.1:18085:ptp-staging.local" -or
-            -not $staging.PhysicalPath.StartsWith($base + "\", [StringComparison]::OrdinalIgnoreCase)) {
-            throw "Unexpected staging IIS configuration; refusing to modify."
-        }
-        Set-ItemProperty "IIS:\Sites\$stageName" -Name physicalPath -Value $next
-    }
-    foreach ($path in @("","map.html","cities.json","assets/home.css","assets/home.js")) {
-        Test-PtpHttp "ptp-staging.local" 18085 $path
-    }
-    Write-Host "Local staging checks passed; switching only $siteName." -ForegroundColor Cyan
-
-    $previous = (Get-Website -Name $siteName).PhysicalPath
-    Set-ItemProperty "IIS:\Sites\$siteName" -Name physicalPath -Value $next
-    try {
-        foreach ($path in @("","map.html","cities.json","assets/home.js")) {
-            Test-PtpHttp $hostName 80 $path
-        }
-    } catch {
-        Set-ItemProperty "IIS:\Sites\$siteName" -Name physicalPath -Value $previous
-        Write-Warning "Health checks failed. Restored the previous PTP root."
-        throw
-    }
-    @{ previousPath=$previous; activePath=$next; release=$tag; deployedAt=(Get-Date).ToString("o") } |
-        ConvertTo-Json | Set-Content -LiteralPath $stateFile -Encoding UTF8
-    Write-Host "DEPLOYED SUCCESSFULLY: $tag" -ForegroundColor Green
-    Write-Host "Previous version retained for rollback: $previous"
-} finally {
-    Remove-Item -LiteralPath $download -Recurse -Force -ErrorAction SilentlyContinue
-}
-) {
+                $path -notmatch '^(index\.html|map\.html|[a-zA-Z0-9-]+\.json|assets/[a-zA-Z0-9_./-]+)$') {
                 throw "Unsafe or unexpected entry in release ZIP: $path"
             }
         }
