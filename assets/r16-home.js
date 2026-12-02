@@ -3,6 +3,7 @@
 const hero=document.querySelector('.hero-spotlight'),header=document.querySelector('.header-inner');
 if(!hero||!header)return;
 document.body.classList.add('ptp-r16-home');
+const brandLabel=header.querySelector('.brand span');if(brandLabel)brandLabel.textContent='Pakistan Transit Pulse';
 const scene=document.createElement('div');scene.className='r16-hero-scene';scene.setAttribute('aria-hidden','true');
 const lahore=document.createElement('img');lahore.className='r16-lahore';lahore.src='assets/lahore.webp';lahore.alt='';lahore.loading='eager';scene.appendChild(lahore);
 const bus=document.createElement('div');bus.className='r16-bus-backdrop';scene.appendChild(bus);
