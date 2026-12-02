@@ -108,3 +108,22 @@ body.ptp-r17-map.r16-results:not(.r17-fullmap) #jpRouteInspector:not(.hidden){z-
  body.ptp-r17-map #r17-toolbar button{min-height:44px;font-size:11px}
  body.ptp-r17-map #r17-mode-tabs button{min-height:40px}
 }
+
+/* Browser review: put the actual green bus at the hero's visible right side,
+   preserve the Lahore train and Karachi imagery while preventing text overlap. */
+@media(min-width:821px){
+ body.ptp-r17-home .hero-shell{min-height:490px!important}
+ body.ptp-r17-home .hero-copy{top:22px!important}
+ body.ptp-r17-home .r17-gallery .r17-islamabad{order:3}
+ body.ptp-r17-home .r17-gallery .r17-lahore{order:2}
+ body.ptp-r17-home .r17-gallery .r17-karachi{order:1}
+ body.ptp-r17-home .r17-islamabad:before{background-position:64% 55%}
+ body.ptp-r17-home .r17-lahore:before{background-position:52% center}
+}
+@media(max-width:820px){
+ body.ptp-r17-home .r17-gallery .r17-karachi{display:none!important}
+ body.ptp-r17-home .r17-gallery .r17-lahore{display:block!important;order:1}
+ body.ptp-r17-home .r17-gallery .r17-islamabad{display:block!important;order:2}
+ body.ptp-r17-home .r17-islamabad:before{background-position:69% center}
+ body.ptp-r17-home .r17-photo-name{bottom:8px}
+}
