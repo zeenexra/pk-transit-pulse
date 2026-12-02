@@ -32,6 +32,7 @@ if(nav){
 }
 const title=document.querySelector('.hero-copy h2');
 if(title && !document.getElementById('r15HeroCity')){title.innerHTML='Plan your journey across <span id="r15HeroCity">Lahore</span>';}
+const pitch=document.querySelector('.hero-copy p');if(pitch)pitch.textContent='Find the best bus, metro and public transport routes across Lahore.';
 const headline=document.querySelector('.planner-headline h1');if(headline)headline.appendChild(document.createTextNode(''));
 const submit=document.querySelector('#journeyForm .primary');
 if(submit)submit.innerHTML='⌕ &nbsp; Find my route <span aria-hidden="true">→</span>';
