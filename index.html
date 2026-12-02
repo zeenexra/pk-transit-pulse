@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103f36"><title>Pakistan Transit Pulse | Greener cities on the move</title><link rel="stylesheet" href="assets/home.css"><script>if(["islamabad-rawalpindi", "peshawar", "lahore", "multan", "karachi", "jhang", "rajanpur", "sargodha", "faisalabad", "muzaffargarh", "okara", "dera-ghazi-khan", "rahim-yar-khan", "jhelum", "muzaffarabad", "bahawalpur", "sahiwal", "quetta", "chiniot", "gujranwala", "gujar-khan", "toba-tek-singh", "chakwal", "murree", "narowal", "kasur", "pakpattan", "bahawalnagar", "hafizabad", "bhakkar", "mianwali", "khushab", "layyah", "nankana-sahib", "khanewal", "wazirabad", "attock", "gujrat", "lodhran", "sialkot", "vehari", "sheikhupura", "mandi-bahauddin"].includes(location.hash.slice(1)))location.replace('map.html'+location.hash);</script><script defer src="assets/home.js"></script></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103f36"><title>Pakistan Transit Pulse | Greener cities on the move</title><link rel="stylesheet" href="assets/home.css"><link rel="stylesheet" href="assets/r15.css"><script>if(["islamabad-rawalpindi", "peshawar", "lahore", "multan", "karachi", "jhang", "rajanpur", "sargodha", "faisalabad", "muzaffargarh", "okara", "dera-ghazi-khan", "rahim-yar-khan", "jhelum", "muzaffarabad", "bahawalpur", "sahiwal", "quetta", "chiniot", "gujranwala", "gujar-khan", "toba-tek-singh", "chakwal", "murree", "narowal", "kasur", "pakpattan", "bahawalnagar", "hafizabad", "bhakkar", "mianwali", "khushab", "layyah", "nankana-sahib", "khanewal", "wazirabad", "attock", "gujrat", "lodhran", "sialkot", "vehari", "sheikhupura", "mandi-bahauddin"].includes(location.hash.slice(1)))location.replace('map.html'+location.hash);</script><script defer src="assets/home.js"></script></head><body class="ptp-r15-home">
 <a class="skip" href="#planner">Skip to journey planner</a>
 <header class="header"><div class="header-inner"><a class="brand" href="index.html" aria-label="Pakistan Transit Pulse home"><svg viewBox="0 0 102 56" aria-hidden="true"><path d="M2 51Q26 17 62 18L56 30Q26 29 2 51Z" fill="#83cb48"/><path d="M2 51Q34 32 57 34L52 43Q26 38 2 51Z" fill="#3c9b40"/><g stroke="white" fill="none" stroke-width="4"><rect x="58" y="4" width="35" height="41" rx="9"/><path d="M61 13h29l4 17H57z" fill="white"/><path d="m64 46-7 7m30-7 7 7"/></g><circle cx="65" cy="36" r="3" fill="white"/><circle cx="86" cy="36" r="3" fill="white"/></svg><span>Pakistan<br>Transit Pulse</span></a><nav aria-label="Main navigation"><a class="active" href="#planner">Plan a journey</a><a href="#status">Status updates</a><a href="map.html" data-all-map>Maps</a><button data-dialog="fares">Fares</button><button data-dialog="help">Help &amp; contacts</button><details class="more"><summary>More</summary><a href="#cities">Explore cities</a><button data-dialog="about">About the project</button></details></nav><form id="siteSearch" class="site-search"><input aria-label="Search the site" placeholder="Search the site" required><button aria-label="Search" type="submit"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></button></form></div></header>
 <main>
@@ -6,7 +6,7 @@
   <div class="hero-shell">
     <section id="planner" class="planner planner-hero">
       <div class="planner-headline">
-        <h1><svg viewBox="0 0 32 32"><circle cx="8" cy="25" r="4"/><path d="M12 25h10a5 5 0 0 0 0-10h-7"/><path d="M22 15s-6-7-6-10a6 6 0 0 1 12 0c0 3-6 10-6 10z"/><circle cx="22" cy="5" r="1.5"/></svg>Plan a journey</h1>
+        <h1><svg viewBox="0 0 32 32"><circle cx="8" cy="25" r="4"/><path d="M12 25h10a5 5 0 0 0 0-10h-7"/><path d="M22 15s-6-7-6-10a6 6 0 0 1 12 0c0 3-6 10-6 10z"/><circle cx="22" cy="5" r="1.5"/></svg>Journey planner</h1><p>Start and destination are all you need. We show the best feasible service and alternatives.</p>
       </div>
       <div class="planner-body">
         <div class="tabs" role="tablist" aria-label="Journey history"><button role="tab" aria-selected="true" data-tab="new">New</button><button role="tab" aria-selected="false" data-tab="saved">My journeys</button><button role="tab" aria-selected="false" data-tab="recent">Recents</button></div>
@@ -17,7 +17,7 @@
           <div class="minor-actions"><button type="button" id="gps">◎ My location</button><button type="button" id="swap">⇅ Swap</button></div>
           <div class="map-pick"><span>⌖</span><div>Choose exact map pins<small>Set either location</small></div><button type="button" data-pin="from" title="Choose origin on map">From</button><button type="button" data-pin="to" title="Choose destination on map">To</button></div>
           <p id="formNote" role="status" class="form-note" hidden></p>
-          <button class="primary" type="submit">Plan my journey <span>→</span></button><p class="auto-note">Select both locations to see the recommended journey automatically. Walking checks use free open-map routing.</p>
+          <button class="primary" type="submit">Find my route <span>→</span></button><p class="auto-note">Choose both places to compare bus, electric bus, metro and feeder journeys automatically. Walking estimates are clearly labelled.</p>
         </form>
         <div id="historyPanel" hidden></div>
       </div>
@@ -30,13 +30,20 @@
     <section class="hero-spotlight" aria-label="Pakistan transport spotlight">
       <picture class="hero-picture"><source media="(max-width: 760px)" srcset="assets/hero-mobile.webp"><img src="assets/hero-green.webp" alt="Illustrative Pakistani passengers boarding a green electric bus with an Orange Line train overhead"></picture>
       <div class="hero-copy">
-        <span class="eyebrow">Cleaner cities · Connected journeys</span>
-        <h2>A cleaner, smarter Pakistan on the move</h2>
-        <p>Plan, ride and explore metro, green buses and city transit across Pakistan.</p>
+        <span class="eyebrow">GREEN BUSES · METRO · CITY TRANSIT</span>
+        <h2>Plan your journey across Lahore</h2>
+        <p>Compare practical transport choices, check walking access and ride with confidence.</p>
         <a class="hero-link" href="map.html#lahore" data-city-map>Explore <span id="heroCity">Lahore</span> transit <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </div>
+  <nav class="ptp-mode-strip" aria-label="Explore public transport options">
+    <a class="ptp-mode-item" href="map.html#lahore"><span class="ptp-mode-icon" aria-hidden="true">🚌</span><span><strong>Green Electric Bus</strong><small>Low-emission journeys</small></span></a>
+    <a class="ptp-mode-item" href="map.html#lahore"><span class="ptp-mode-icon" aria-hidden="true">⚡</span><span><strong>Electric routes</strong><small>Check available services</small></span></a>
+    <a class="ptp-mode-item" href="map.html#lahore"><span class="ptp-mode-icon" aria-hidden="true">🚈</span><span><strong>Orange Line</strong><small>Metro train connections</small></span></a>
+    <a class="ptp-mode-item" href="map.html#lahore"><span class="ptp-mode-icon" aria-hidden="true">🚍</span><span><strong>Metrobus</strong><small>Bus rapid transit</small></span></a>
+    <a class="ptp-mode-item" href="map.html#lahore"><span class="ptp-mode-icon" aria-hidden="true">🚐</span><span><strong>Feeder Bus</strong><small>Neighbourhood access</small></span></a>
+  </nav>
 </section>
 <section class="dashboard" aria-label="Travel information">
   <article class="tile map-tile">
@@ -63,6 +70,6 @@
   </div>
 </section>
 <section id="cities" class="city-section"><div class="section-heading"><div><span class="eyebrow">CONNECTING PAKISTAN</span><h2>Explore your city</h2></div><a class="outline" href="map.html">View all cities on map →</a></div><div id="cityLinks" class="city-links"></div><p class="muted">Route coverage varies by city. Service data may be modelled or incomplete.</p></section>
-</main><section class="developer-strip" aria-label="Project developer"><div class="developer-logos"><a href="https://shehersaaz.com/" target="_blank" rel="noopener noreferrer"><img src="assets/sheher-saaz-logo.png" alt="Sheher Saaz"></a><span class="partner-logo"><img src="assets/nexra-logo.png" alt="Nexra"></span></div><div class="developer-copy"><b>Developed by Sheher Saaz (Pvt.) Ltd.</b><a href="tel:+924237238900">+92 42 3723 8900</a> · <a href="mailto:info@shehersaaz.com">info@shehersaaz.com</a><br>21 Dyal Singh Mansion, 57 Mall Road, Lahore</div></section><footer><div><b>Pakistan Transit Pulse</b><p>A sustainable urban mobility initiative developed by Sheher Saaz.</p></div><div><button data-dialog="about">About</button><button data-dialog="help">Help &amp; contacts</button><button data-dialog="privacy">Privacy</button><a href="map.html">Interactive map</a></div><small>OpenStreetMap contributors · OpenFreeMap · Local transport datasets. No live GPS or payment service is connected.</small></footer>
+</main><nav class="ptp-mobile-nav" aria-label="Mobile navigation"><a class="on" href="index.html"><span aria-hidden="true">⌂</span>Home</a><a href="#planner"><span aria-hidden="true">⌕</span>Plan</a><a href="map.html" data-city-map><span aria-hidden="true">▦</span>Map</a><button type="button" data-dialog="help"><span aria-hidden="true">?</span>Help</button></nav><section class="developer-strip" aria-label="Project developer"><div class="developer-logos"><a href="https://shehersaaz.com/" target="_blank" rel="noopener noreferrer"><img src="assets/sheher-saaz-logo.png" alt="Sheher Saaz"></a><span class="partner-logo"><img src="assets/nexra-logo.png" alt="Nexra"></span></div><div class="developer-copy"><b>Developed by Sheher Saaz (Pvt.) Ltd.</b><a href="tel:+924237238900">+92 42 3723 8900</a> · <a href="mailto:info@shehersaaz.com">info@shehersaaz.com</a><br>21 Dyal Singh Mansion, 57 Mall Road, Lahore</div></section><footer><div><b>Pakistan Transit Pulse</b><p>A sustainable urban mobility initiative developed by Sheher Saaz.</p></div><div><button data-dialog="about">About</button><button data-dialog="help">Help &amp; contacts</button><button data-dialog="privacy">Privacy</button><a href="map.html">Interactive map</a></div><small>OpenStreetMap contributors · OpenFreeMap · Local transport datasets. No live GPS or payment service is connected.</small></footer>
 <dialog id="infoDialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Close information">×</button></div><div id="dialogBody"></div></dialog>
 </body></html>
