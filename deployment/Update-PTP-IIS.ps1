@@ -98,7 +98,7 @@ try {
     $actual = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
     if (-not $expected -or $actual -ne $expected) { throw "Release checksum mismatch." }
 
-    Add-Type -AssemblyName System.IO.Compression
+    Add-Type -AssemblyName System.IO.Compression.FileSystem -ErrorAction Stop
     $zip = [System.IO.Compression.ZipFile]::OpenRead($archive)
     try {
         foreach ($item in $zip.Entries) {
