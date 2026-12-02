@@ -1,0 +1,176 @@
+/* Pakistan Transit Pulse R15 — approved green-mobility and mobile-first design. */
+:root{--r15-deep:#073f2e;--r15-green:#06813f;--r15-soft:#eff9f1;--r15-ring:#d3eada}
+body.ptp-r15-home{background:#f4f8f5;color:#12291c}
+body.ptp-r15-home .header{background:#fff;color:#113923;box-shadow:0 3px 20px rgba(14,65,36,.06);border-bottom:1px solid #e4eee7}
+body.ptp-r15-home .header nav a,body.ptp-r15-home .header nav button,body.ptp-r15-home .header summary{color:#15442e}
+body.ptp-r15-home .brand{color:#104c2b;font-weight:800}
+body.ptp-r15-home .brand span{border-left-color:#c8ddce}
+body.ptp-r15-home .header nav .active{border-color:#15904b;color:#0c7c40}
+body.ptp-r15-home .site-search input{border-color:#d6e6db;background:#f8fbf9}
+body.ptp-r15-home .site-search button{background:#0a753c;border-color:#0a753c}
+body.ptp-r15-home .hero{padding:20px 22px 8px}
+body.ptp-r15-home .hero-shell{position:relative;display:grid;grid-template-columns:minmax(360px,440px) minmax(0,1fr);gap:0;isolation:isolate;background:#0c482e;border-radius:27px;overflow:hidden;box-shadow:0 18px 35px #063e221b;min-height:560px;align-items:stretch}
+body.ptp-r15-home .hero-spotlight{grid-column:1/-1;grid-row:1;min-height:560px;border-radius:0;position:relative}
+body.ptp-r15-home .hero-spotlight:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,45,25,.76) 0%,rgba(0,45,25,.48) 36%,rgba(0,0,0,0) 82%);pointer-events:none}
+body.ptp-r15-home .hero-picture,body.ptp-r15-home .hero-picture img{height:100%;min-height:560px;width:100%;object-fit:cover;object-position:center}
+body.ptp-r15-home .hero-copy{position:absolute;top:22px;left:28px;right:auto;bottom:auto;z-index:1;max-width:760px;padding:0;background:none;box-shadow:none;color:#fff}
+body.ptp-r15-home .hero-copy .eyebrow{color:#a8ecc2;font-size:12px}
+body.ptp-r15-home .hero-copy h2{font-size:clamp(26px,3vw,44px);line-height:1.07;max-width:680px}
+body.ptp-r15-home .hero-copy p{font-size:14px;max-width:630px}
+body.ptp-r15-home .hero-link{display:none}
+body.ptp-r15-home .planner-hero{grid-column:1;grid-row:1;z-index:2;align-self:end;position:relative;background:#fff;color:#153b24;border-radius:20px;box-shadow:0 14px 44px #031e1660;margin:0 0 24px 22px;padding:16px;gap:9px;min-width:0;max-width:425px}
+body.ptp-r15-home .planner-headline h1{font-size:22px;line-height:1.2;letter-spacing:-.5px;color:#11482a}
+body.ptp-r15-home .planner-headline h1 svg{color:#0b8947}
+body.ptp-r15-home .planner-headline p{color:#527262;font-size:12px;line-height:1.4}
+body.ptp-r15-home .planner-body{padding:0;border-radius:0;gap:10px}
+body.ptp-r15-home .tabs button{padding:8px;border-radius:9px;font-size:12px}
+body.ptp-r15-home .tabs button[aria-selected=true]{background:#0a6a3a;border-color:#0a6a3a;box-shadow:none}
+body.ptp-r15-home .field{padding:10px 12px;border-radius:13px;border-color:#d3e4d9}
+body.ptp-r15-home .field input{font-size:16px}
+body.ptp-r15-home .city-label{font-size:13px}
+body.ptp-r15-home .city-label select{background:#f4f9f5}
+body.ptp-r15-home .primary{background:linear-gradient(110deg,#00833c,#075e34);border:0;border-radius:12px;min-height:48px;font-weight:800;box-shadow:none}
+body.ptp-r15-home .minor-actions{gap:6px}
+body.ptp-r15-home .minor-actions button{border:1px solid #d2e5d9;background:#f3f9f5;color:#164d31;border-radius:9px;padding:8px;font-size:12px}
+body.ptp-r15-home .map-pick{display:none}
+body.ptp-r15-home .quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+body.ptp-r15-home .quick a,body.ptp-r15-home .quick button{border-radius:9px;min-height:48px;font-size:11px;color:#194c2f;background:#edf7f0;line-height:1.3;padding:6px}
+body.ptp-r15-home .quick svg{display:none}
+body.ptp-r15-home .auto-note{font-size:11px;line-height:1.45;color:#587467}
+body.ptp-r15-home .ptp-mode-strip{max-width:1480px;margin:12px auto 4px;padding:10px 15px;background:#fff;box-shadow:0 4px 19px #133e1b12;border:1px solid #e2ece5;border-radius:17px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+body.ptp-r15-home .ptp-mode-item{display:flex;align-items:center;gap:10px;color:#15412b;padding:8px 10px;text-decoration:none;border-right:1px solid #e4eee5;min-width:0}
+body.ptp-r15-home .ptp-mode-item:last-child{border:0}
+body.ptp-r15-home .ptp-mode-item .ptp-mode-icon{width:36px;height:36px;border-radius:11px;background:#e3f4e6;display:grid;place-items:center;font-size:20px}
+body.ptp-r15-home .ptp-mode-item strong{display:block;font-size:13px}
+body.ptp-r15-home .ptp-mode-item small{display:block;color:#67806d;font-size:11px}
+body.ptp-r15-home .ptp-mode-item:hover{background:#f4faf5;border-radius:10px}
+body.ptp-r15-home .dashboard .tile{box-shadow:0 5px 18px #153c1c0e;border:1px solid #e3ece5}
+body.ptp-r15-home .promo-tile img{object-fit:cover}
+body.ptp-r15-home .ptp-mobile-nav{display:none}
+@media(max-width:960px){
+ body.ptp-r15-home .hero-shell{grid-template-columns:390px 1fr}
+ body.ptp-r15-home .planner-hero{margin:0 0 20px 14px}
+ body.ptp-r15-home .hero-copy h2{font-size:33px}
+ body.ptp-r15-home .ptp-mode-strip{grid-template-columns:repeat(3,1fr)}
+ body.ptp-r15-home .ptp-mode-item:nth-child(3){border:0}
+}
+@media(max-width:760px){
+ body.ptp-r15-home .header{position:sticky;top:0;z-index:40}
+ body.ptp-r15-home .header-inner{display:flex;flex-wrap:nowrap;padding:8px 14px;min-height:58px;gap:0}
+ body.ptp-r15-home .brand{font-size:15px;line-height:1.05;letter-spacing:-.2px}
+ body.ptp-r15-home .brand svg{width:48px;height:37px}
+ body.ptp-r15-home .brand span{padding-left:8px}
+ body.ptp-r15-home .header nav,body.ptp-r15-home .site-search{display:none!important}
+ body.ptp-r15-home .hero{padding:8px 10px 0}
+ body.ptp-r15-home .hero-shell{display:flex;flex-direction:column;background:transparent;min-height:0;gap:8px;border-radius:0;overflow:visible;box-shadow:none}
+ body.ptp-r15-home .hero-spotlight{order:0;min-height:165px;max-height:210px;border-radius:18px;overflow:hidden}
+ body.ptp-r15-home .hero-picture,body.ptp-r15-home .hero-picture img{height:100%;min-height:165px;max-height:210px}
+ body.ptp-r15-home .hero-spotlight:after{background:linear-gradient(90deg,rgba(0,53,26,.86),rgba(0,53,26,.25))}
+ body.ptp-r15-home .hero-copy{top:17px;left:17px;max-width:71%}
+ body.ptp-r15-home .hero-copy .eyebrow{font-size:9px;letter-spacing:.06em}
+ body.ptp-r15-home .hero-copy h2{font-size:clamp(24px,6.4vw,32px);line-height:1.03;margin-top:5px}
+ body.ptp-r15-home .hero-copy p{font-size:11px;line-height:1.3;margin-top:6px}
+ body.ptp-r15-home .planner-hero{order:1;margin:0;max-width:none;width:100%;padding:15px 14px;border:1px solid #dcebdd;border-radius:18px;box-shadow:0 4px 16px #0c572415;background:#fff}
+ body.ptp-r15-home .planner-headline h1{font-size:20px}
+ body.ptp-r15-home .planner-body{gap:8px}
+ body.ptp-r15-home .tabs{gap:5px}
+ body.ptp-r15-home .tabs button{min-height:39px;padding:8px 4px}
+ body.ptp-r15-home #journeyForm{gap:9px}
+ body.ptp-r15-home .field{min-height:54px;padding:9px 10px}
+ body.ptp-r15-home .field label{font-size:11px}
+ body.ptp-r15-home .field input{font-size:16px}
+ body.ptp-r15-home .minor-actions{flex-direction:row;gap:8px}
+ body.ptp-r15-home .minor-actions button{min-height:40px;flex:1}
+ body.ptp-r15-home .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ body.ptp-r15-home .quick a,body.ptp-r15-home .quick button{min-height:45px;line-height:1.2}
+ body.ptp-r15-home .ptp-mode-strip{margin:10px 0 0;padding:7px;display:flex;overflow-x:auto;gap:3px;border-radius:15px;scroll-snap-type:x proximity}
+ body.ptp-r15-home .ptp-mode-item{flex:0 0 138px;min-height:59px;padding:7px;border-right:1px solid #e3eee5;scroll-snap-align:start;gap:7px}
+ body.ptp-r15-home .ptp-mode-item strong{font-size:12px}
+ body.ptp-r15-home .ptp-mode-item small{font-size:10px}
+ body.ptp-r15-home .ptp-mode-item .ptp-mode-icon{width:30px;height:30px;font-size:17px;flex:none}
+ body.ptp-r15-home .dashboard .tile{border-radius:17px}
+ body.ptp-r15-home .dashboard{padding-top:10px}
+ body.ptp-r15-home main{padding-bottom:96px}
+ body.ptp-r15-home .ptp-mobile-nav{display:grid;position:fixed;bottom:0;left:0;right:0;z-index:100;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border-top:1px solid #d8e9dc;box-shadow:0 -4px 20px #102a1914;padding:6px 6px calc(5px + env(safe-area-inset-bottom))}
+ body.ptp-r15-home .ptp-mobile-nav a,body.ptp-r15-home .ptp-mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;color:#396b50;font-size:11px;text-decoration:none;border-radius:11px;padding:4px;background:transparent}
+ body.ptp-r15-home .ptp-mobile-nav .on,body.ptp-r15-home .ptp-mobile-nav a:hover{background:#e9f6ee;color:#056b3a;font-weight:800}
+ body.ptp-r15-home .ptp-mobile-nav span{font-size:21px;line-height:1}
+}
+@media(max-width:390px){body.ptp-r15-home .hero-copy h2{font-size:23px}body.ptp-r15-home .hero-spotlight{min-height:160px}body.ptp-r15-home .planner-hero{padding:12px 10px}}
+/* Journey map — show all transport categories without inventing trip options. */
+body.ptp-r15-map #jp{background:#fff!important;color:#173d2c!important;box-shadow:0 12px 35px #001e1e40;border:1px solid #d4e5d9;border-radius:20px;padding:14px}
+body.ptp-r15-map #jp .jhead{color:#143927;font-weight:800}
+body.ptp-r15-map #jp .tfl-result{border:1px solid #dce9dd;border-radius:15px;box-shadow:0 2px 8px #142b1810;margin:9px 0}
+body.ptp-r15-map #jp .tfl-result.is-selected{background:#f1f9f0;border:2px solid #088a43;box-shadow:0 4px 15px #08653522}
+body.ptp-r15-map #jp .tfl-result.is-selected .jres{background:#f1faf1}
+body.ptp-r15-map #jp .tfl-result .jres{min-height:72px;padding:12px 28px 12px 12px;border-radius:14px}
+body.ptp-r15-map #jp .r15-your-bus{display:inline-block;color:#fff;background:#087a3e;border-radius:6px;padding:4px 7px;font-size:11px;font-weight:800;margin-left:6px}
+body.ptp-r15-map #jp .r15-recommended{display:inline-block;color:#154c25;background:#f9e478;border-radius:7px;padding:4px 6px;font-size:10px;font-weight:800;margin-left:5px}
+body.ptp-r15-map #jp .r15-route-mode{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#0b6441;font-weight:800;margin:6px 0}
+body.ptp-r15-map #jp .r15-route-mode img{width:29px;height:23px;object-fit:cover;border-radius:5px}
+body.ptp-r15-map #jp .r15-modes{margin:12px 0;border:1px solid #d3e7d8;background:#f7faf8;border-radius:15px;padding:12px;display:grid;gap:8px}
+body.ptp-r15-map #jp .r15-modes h3{font-size:14px;margin:0;font-weight:800;color:#1b5131}
+body.ptp-r15-map #jp .r15-modes p{font-size:11px;color:#547262;margin:0}
+body.ptp-r15-map #jp .r15-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+body.ptp-r15-map #jp .r15-mode{display:flex;align-items:center;gap:6px;min-height:51px;padding:9px;border:1px solid #d8e9db;border-radius:11px;background:#fff;color:#234b34;text-align:left;box-shadow:none;font-size:12px;min-width:0}
+body.ptp-r15-map #jp .r15-mode b{display:block;white-space:normal}
+body.ptp-r15-map #jp .r15-mode small{display:block;color:#718375;font-size:10px}
+body.ptp-r15-map #jp .r15-mode .r15-symbol{font-size:21px;flex:none}
+body.ptp-r15-map #jp .r15-mode[disabled]{opacity:.5;cursor:not-allowed}
+body.ptp-r15-map #jp .r15-mode.is-choice{border-color:#0c9d55;background:#e5f8e9}
+body.ptp-r15-map #jp .r15-mode.is-recommended{box-shadow:inset 3px 0 #07884a}
+body.ptp-r15-map #jp .r15-nearest-note{font-size:11px;background:#edf8f1;color:#235b3d;border:1px solid #d2e8d8;border-radius:10px;padding:10px;margin:7px 0}
+body.ptp-r15-map #jp .ptp-nearby{border-color:#cfe8d7;border-radius:12px;background:#f8fcf9}
+body.ptp-r15-map #jp .ptp-best{background:#e4f6e9;color:#155636;border-color:#91c9a8}
+body.ptp-r15-map #ptpDock{border-radius:15px;border-color:#c9e0ce}
+body.ptp-r15-map #ptpDock button[aria-expanded=true]{background:#e7f8eb;color:#075b34}
+@media(max-width:760px){
+ body.ptp-r15-map #map{bottom:68px}
+ body.ptp-r15-map #ptpDock{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%;max-width:none;border:0;border-top:1px solid #d7ebdc;border-radius:18px 18px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:7px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 22px #0a361b18;overflow:visible;background:#fff}
+ body.ptp-r15-map #ptpDock button{display:flex;flex-direction:column;gap:1px;justify-content:center;min-height:51px;padding:3px;color:#1c6042;font-weight:700;font-size:11px}
+ body.ptp-r15-map #ptpDock button:not(:first-child) span{display:inline;font-size:11px}
+ body.ptp-r15-map #ptpDock button svg{width:21px;height:21px}
+ body.ptp-r15-map #ptpDock button:not([data-drawer=journey]):not([data-drawer=menu]):not(#ptpHome):not(#ptpR15Map){display:none!important}
+ body.ptp-r15-map #ptpDock button[hidden]{display:none!important}
+ body.ptp-r15-map #jp{position:fixed!important;top:auto!important;left:0!important;right:0!important;bottom:calc(69px + env(safe-area-inset-bottom))!important;width:100%!important;max-width:none!important;max-height:min(73dvh,calc(100dvh - 140px))!important;border-radius:24px 24px 0 0!important;margin:0;padding:12px 14px 16px!important;overflow-y:auto;overscroll-behavior:contain;z-index:1100}
+ body.ptp-r15-map #jp .jhead{position:sticky;top:-12px;background:#fff;padding:8px 0;z-index:3;font-size:18px}
+ body.ptp-r15-map #jp .jhead:before{content:"";display:block;width:42px;height:4px;background:#cde3d2;border-radius:4px;margin:0 auto 12px}
+ body.ptp-r15-map #jp .r15-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.ptp-r15-map #jp .r15-mode{min-height:48px}
+ body.ptp-r15-map #jp .tfl-result .jres{min-height:70px}
+ body.ptp-r15-map #jp .ptp-compact-form{gap:8px}
+ body.ptp-r15-map #jp .jform .jrow{gap:8px}
+ body.ptp-r15-map #jp .jin input{font-size:16px;min-height:40px}
+ body.ptp-r15-map #jp .tfl-edit[open]{max-height:none}
+ body.ptp-r15-map.ptp-peek #jp{display:none!important}
+ body.ptp-r15-map #ptpDock button#ptpR15Map{display:flex!important}
+ body.ptp-r15-map #head,body.ptp-r15-map #panel{max-width:calc(100vw - 14px)}
+ body.ptp-r15-map #head{top:6px!important}
+ body.ptp-r15-map #ptpMapStatus{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){body.ptp-r15-home *,body.ptp-r15-map *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Override the older R14 absolute hero layout explicitly, including its dark
+   title ribbon and decorative background wave. */
+body.ptp-r15-home .hero:before,body.ptp-r15-home .hero:after{display:none}
+body.ptp-r15-home .hero-shell{padding:0!important;align-items:stretch}
+body.ptp-r15-home .hero-spotlight{z-index:0!important;inset:auto!important;padding:0!important;display:block;width:100%}
+body.ptp-r15-home .hero-picture{position:absolute!important;inset:0!important;display:block!important;aspect-ratio:auto!important;min-height:0;height:100%!important;width:100%;overflow:hidden}
+body.ptp-r15-home .hero-picture img{height:100%!important;width:100%!important;object-fit:cover!important;object-position:center!important}
+body.ptp-r15-home .hero-copy{width:min(700px,calc(100% - 55px));color:#fff!important;border-radius:0}
+body.ptp-r15-home .hero-copy h2{color:#fff}
+body.ptp-r15-home .hero-copy p{color:#e7f5eb}
+body.ptp-r15-home .planner-headline{background:transparent!important;color:#143f29;padding:0!important;border-radius:0;overflow:visible}
+body.ptp-r15-home .planner-headline:after{display:none}
+body.ptp-r15-home .planner-hero h1{color:#154c31}
+body.ptp-r15-home .planner-hero h1 svg{color:#0a7c44}
+body.ptp-r15-home .planner-body{padding:0!important}
+body.ptp-r15-home .quick{border-top:0;background:transparent;padding:0}
+body.ptp-r15-home .quick button,body.ptp-r15-home .quick a{border:0!important}
+@media(max-width:760px){
+ body.ptp-r15-home .hero-copy{position:absolute!important;inset:16px auto auto 16px!important;width:70%;padding:0!important}
+ body.ptp-r15-home .hero-spotlight{height:180px;min-height:180px;max-height:180px}
+ body.ptp-r15-home .hero-picture{height:100%!important;aspect-ratio:auto!important}
+ body.ptp-r15-home .hero-copy h2{font-size:clamp(22px,6vw,30px)}
+ body.ptp-r15-home .planner-hero{max-width:none;align-self:stretch}
+}

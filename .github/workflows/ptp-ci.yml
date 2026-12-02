@@ -20,6 +20,26 @@ jobs:
         run: python3 deployment/ptp_pack.py --output dist/ptp-site.zip
       - name: Syntax-check homepage JavaScript
         run: node --check assets/home.js
+      - name: Validate R15 journey enhancement JavaScript
+        run: node --check assets/r15-journey.js
+      - name: Verify approved R15 homepage and map integration
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          index=Path('index.html').read_text(encoding='utf-8')
+          map_page=Path('map.html').read_text(encoding='utf-8')
+          logic=Path('assets/r15-journey.js').read_text(encoding='utf-8')
+          css=Path('assets/r15.css').read_text(encoding='utf-8')
+          assert 'assets/r15.css' in index and 'assets/r15.css' in map_page
+          assert 'assets/r15-journey.js' in map_page
+          assert 'ptp-mobile-nav' in index and 'ptp-r15-map' in map_page
+          assert 'All transport options' in logic and 'YOUR BUS' in logic
+          assert 'jpWalkCache' in logic and 'jpCandidates' in logic
+          assert '@media(max-width:760px)' in css
+          print('R15 responsive UI and route integration checks passed')
+          PY
+      - name: Test R15 multimodal recommendation and nearest walking candidates
+        run: node deployment/test_r15.js
       - name: Test ZIP integrity
         run: unzip -t dist/ptp-site.zip | tail -1
       - name: Save verified release package
