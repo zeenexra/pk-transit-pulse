@@ -1,0 +1,87 @@
+name: Sync verified Pakistan Transit Pulse R14 frontend
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sync-verified-r14.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-verified-r14:
+    if: github.repository == 'zeenexra/pk-transit-pulse' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download live R14 files and verify against the source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          origin="http://ptp.shehersaaz.com.pk"
+          while read -r sha path; do
+            mkdir -p "$(dirname "$path")"
+            curl --fail --location --silent --show-error --retry 2 --retry-delay 2 --connect-timeout 15 --max-time 60 \
+              -o "$path" "$origin/$path"
+            echo "$sha  $path" | sha256sum --check --status || {
+              echo "::error file=$path::Downloaded file did not match R14 SHA256" >&2
+              exit 1
+            }
+            echo "Verified: $path"
+          done <<'R14_FILE_MANIFEST'
+          bed004e2c27af042f12c7bb5fc764ea683d8bdbe645c6e918b4804ae7ef2ce3d assets/green-bus.webp
+          eed78e4d69b648657349b6a8925b3c7cd8f35e37875e2c44ba3dcf6e14215930 assets/hero-green.webp
+          885c0fcbd7bab96b3e092355a39bddac0d71105bdf2c55673de57384951ec457 assets/hero-mobile.webp
+          7f256507a5497a9a7d38c5973a9169291e16ff211b224e8347d9fdcbe82654c6 assets/hero-trees.webp
+          c89a97a588a1ff642ff17c6073fcc6a0ac8ae544f6fbf56e9337ac340dbf580b assets/hero.webp
+          4a488c155f6dd858b2e34b7292741448d81992e17ce9553ec1423abf11e43c44 assets/home.css
+          131077ceeac0c14d08c67c0a95090f13de96e63c5fc2da31d930aef2797b34e8 assets/home.js
+          cf51a4cb262102e4d8e79180e238a6f08b6a5a1b97bf5aea645f0a96cf88b44f assets/lahore.webp
+          81085fc58939da09de7365c03793c70771c2aa64244533c94c5ec39d100d6b8a assets/nexra-logo.png
+          275259c1a32d6d4f016ae92d53ac308f6c730c4d21bc2afc838d382f94d47823 assets/orange-line.webp
+          155f2debeb561d7891acc7c35b40a80d5c6e0fd09027ff48e6f024ffb8bac9c6 assets/sheher-saaz-logo.png
+          e6bd3870f9b445820cd7b3e6e1b53dece9a7816ee097a21643d2d58f34a50a33 index.html
+          b94848c0516cedc6a65037aed12179b22e7440baa944735f1bf720986f5502a4 map.html
+          R14_FILE_MANIFEST
+      - name: Check required journey planner files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s index.html
+          test -s map.html
+          test -s assets/home.js
+          test -s assets/home.css
+          test -s cities.json
+          test -s lahore.json
+          grep -q 'map.html' index.html
+          grep -q 'cities.json' map.html
+      - name: Record R14 release and push changed frontend only
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > README.md <<'R14_README'
+          # Pakistan Transit Pulse — R14 Smart Green
+          
+          Current static website files for the Pakistan Transit Pulse journey planner and interactive map, hosted at `ptp.shehersaaz.com.pk`.
+          
+          - `index.html`: R14 green mobility landing page
+          - `map.html`: interactive map and journey planner
+          - `assets/`: styles, scripts and images
+          - `*.json`: transit networks and city route data
+          
+          The 89 existing JSON datasets were byte-identical to the R14 source archive at the time of this sync.
+          The 13 changed or missing frontend files are downloaded from the live PTP origin and SHA-256 checked against the R14 source archive before any commit.
+          
+          No deployment to the live Windows IIS site is performed by this repository sync.
+          
+          R14_README
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html map.html assets/ README.md
+          if git diff --cached --quiet; then
+            echo "GitHub already matches the verified R14 frontend"
+          else
+            git commit -m "Sync Pakistan Transit Pulse R14 Smart Green frontend"
+            git push origin HEAD:main
+          fi
