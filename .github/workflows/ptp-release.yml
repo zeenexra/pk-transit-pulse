@@ -1,0 +1,44 @@
+name: PTP | Approve and publish IIS release
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: ./.github/workflows/ptp-ci.yml
+  publish:
+    name: Publish only after production approval
+    needs: verify
+    if: github.ref == 'refs/heads/main' && vars.PTP_RELEASE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: write
+    timeout-minutes: 12
+    steps:
+      - name: Retrieve tested package
+        uses: actions/download-artifact@v4
+        with:
+          name: ptp-site
+          path: dist
+      - name: Recheck package and create checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -t dist/ptp-site.zip | tail -1
+          cd dist
+          sha256sum ptp-site.zip > ptp-site.zip.sha256
+      - name: Publish immutable versioned GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="ptp-r$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA:0:8}"
+          gh release create "$tag" dist/ptp-site.zip dist/ptp-site.zip.sha256 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Pakistan Transit Pulse $tag" \
+            --notes "Approved, tested static package built from commit $GITHUB_SHA. Publishing this release does not modify Windows IIS."
+          echo "Release created: $tag"
