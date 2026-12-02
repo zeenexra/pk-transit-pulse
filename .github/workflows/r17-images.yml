@@ -35,5 +35,7 @@ jobs:
             echo 'Photo files are unchanged'
           else
             git commit -m 'Add credited 4K-source Pakistan transit photographs for R17'
+            git fetch origin feature/r17-national-ui-preserve-vehicle-tools
+            git rebase origin/feature/r17-national-ui-preserve-vehicle-tools
             git push origin HEAD:feature/r17-national-ui-preserve-vehicle-tools
           fi
