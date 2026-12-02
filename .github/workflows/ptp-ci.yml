@@ -38,6 +38,8 @@ jobs:
           assert '@media(max-width:760px)' in css
           print('R15 responsive UI and route integration checks passed')
           PY
+      - name: Test R15 multimodal recommendation and nearest walking candidates
+        run: node deployment/test_r15.js
       - name: Test ZIP integrity
         run: unzip -t dist/ptp-site.zip | tail -1
       - name: Save verified release package
