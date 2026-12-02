@@ -121,6 +121,11 @@ try {
     $webconfig = Join-Path $original "web.config"
     if (-not (Test-Path $webconfig)) { throw "Original IIS web.config missing: $webconfig" }
     Copy-Item -LiteralPath $webconfig -Destination (Join-Path $next "web.config")
+    # Create the staging pool before granting rights to its virtual Windows identity.
+    if (-not (Test-Path "IIS:\AppPools\$stagePool")) {
+        New-WebAppPool -Name $stagePool | Out-Null
+        Set-ItemProperty "IIS:\AppPools\$stagePool" -Name managedRuntimeVersion -Value ""
+    }
     foreach ($pool in @("PakistanTransitPulse-PTP", $stagePool)) {
         $acl = "IIS AppPool\$($pool):(OI)(CI)(RX)"
         & icacls.exe $next /grant $acl /T | Out-Null
@@ -128,10 +133,6 @@ try {
     }
 
     # New staging site is loopback-only; refuse to reuse someone else's binding.
-    if (-not (Test-Path "IIS:\AppPools\$stagePool")) {
-        New-WebAppPool -Name $stagePool | Out-Null
-        Set-ItemProperty "IIS:\AppPools\$stagePool" -Name managedRuntimeVersion -Value ""
-    }
     $staging = Get-Website -Name $stageName -ErrorAction SilentlyContinue
     if (-not $staging) {
         $collision = @(Get-WebBinding | Where-Object { $_.bindingInformation -like "*:18085:*" })
