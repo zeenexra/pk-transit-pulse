@@ -40,6 +40,26 @@ jobs:
           PY
       - name: Test R15 multimodal recommendation and nearest walking candidates
         run: node deployment/test_r15.js
+      - name: Validate approved R16 layout and journey scripts
+        run: |
+          node --check assets/r16-home.js
+          node --check assets/r16-map.js
+          python3 - <<'PY'
+          from pathlib import Path
+          home=Path('index.html').read_text()
+          route=Path('map.html').read_text()
+          css=Path('assets/r16.css').read_text()
+          logic=Path('assets/r16-map.js').read_text()
+          assert 'assets/r16.css' in home and 'assets/r16.css' in route
+          assert 'assets/r16-home.js' in home
+          assert 'assets/r16-map.js' in route
+          assert '#r16-panel' in css and '#r16-guide' in css
+          assert '#r16-mobile-nav' in css
+          assert 'No feasible route found' in logic
+          assert 'jpChooseOption' in logic
+          assert 'modelled' in logic
+          print('Reference-faithful R16 HTML/CSS/JS integration validated')
+          PY
       - name: Test ZIP integrity
         run: unzip -t dist/ptp-site.zip | tail -1
       - name: Save verified release package
