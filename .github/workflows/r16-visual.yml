@@ -1,0 +1,44 @@
+name: PTP R16 | Visual review (desktop + mobile)
+on:
+  push:
+    branches: ['feature/r16-reference-faithful-redesign']
+    paths:
+      - 'index.html'
+      - 'map.html'
+      - 'assets/r16*'
+      - 'deployment/r16_visual_review.mjs'
+      - '.github/workflows/r16-visual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser helper
+        run: npm install --no-save --no-audit --no-fund playwright-core
+      - name: Find system Chrome
+        shell: bash
+        run: |
+          set -eu
+          CHROME=$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)
+          test -n "$CHROME" || { echo 'System Chrome is unavailable'; exit 1; }
+          echo "CHROME_PATH=$CHROME" >> "$GITHUB_ENV"
+      - name: Start local static server
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/ptp-r16-server.log 2>&1 &
+          sleep 2
+          curl -fsS http://127.0.0.1:8765/index.html > /dev/null
+      - name: Screenshot desktop and mobile in real browser
+        run: node deployment/r16_visual_review.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ptp-r16-desktop-mobile-previews
+          path: r16-review/*.png
+          retention-days: 14
+          if-no-files-found: error
