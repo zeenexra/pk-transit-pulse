@@ -53,3 +53,15 @@ Rollback uses the previously saved physical path in `C:\Hosting\Deploy\PTP-CD\de
 - The initial deployed website stays at `C:\Hosting\Websites\ptp.shehersaaz.com.pk\wwwroot` for rollback.
 - This setup intentionally does NOT enable unattended scheduled deployment. Only an authorized Windows administrator can switch the live release. An unattended pull mechanism can be added after a successful deployment-and-rollback test.
 - Confirm SSL certificate renewal independently; these workflows do not configure HTTPS.
+
+## Optional unattended updates (after the first manual staging, deployment, and rollback test)
+
+The included `Enable-PTP-AutoDeploy.ps1` creates a Windows Scheduled Task that polls for the latest approved GitHub Release every 15 minutes. It is **not enabled by default**.
+
+1. Copy `deployment/Enable-PTP-AutoDeploy.ps1` from GitHub into `C:\Hosting\Deploy\PTP-CD` after reviewing the file.
+2. Make sure the directory is writable only by Administrators and SYSTEM. The installer enforces folder ACLs as well.
+3. Run `& 'C:\Hosting\Deploy\PTP-CD\Enable-PTP-AutoDeploy.ps1' -Enable` in Administrator PowerShell.
+4. Check `Get-ScheduledTask -TaskName PTP-Approved-Release-Poller` and inspect its run history.
+5. To pause unattended deployments: `Disable-ScheduledTask -TaskName PTP-Approved-Release-Poller`.
+
+**Security warning:** Scheduled tasks running as SYSTEM are highly privileged. The updater script and its folder must remain access-controlled. Enable unattended operation only after you have configured production GitHub Environment reviewers, validated the release workflow, and tested your first manual production deploy and rollback.
