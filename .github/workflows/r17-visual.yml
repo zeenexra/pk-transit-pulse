@@ -1,0 +1,46 @@
+name: PTP R17 | Desktop/mobile + old-controls regression
+on:
+  push:
+    branches: ['feature/r17-national-ui-preserve-vehicle-tools']
+    paths:
+      - 'assets/r17*'
+      - 'index.html'
+      - 'map.html'
+      - 'deployment/r17_visual_review.mjs'
+      - '.github/workflows/r17-visual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser helper
+        run: npm install --no-save --no-audit --no-fund playwright-core
+      - name: Locate Chrome browser
+        shell: bash
+        run: |
+          set -e
+          CHROME=$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)
+          test -n "$CHROME" || { echo "Browser is unavailable"; exit 1; }
+          echo "CHROME_PATH=$CHROME" >> "$GITHUB_ENV"
+      - name: Serve full application locally
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/ptp-r17-server.log 2>&1 &
+          sleep 2
+          curl -fsS http://127.0.0.1:8765/index.html >/dev/null
+      - name: Verify all vehicles, filters, cards, national selection, mobile layout
+        run: node deployment/r17_visual_review.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ptp-r17-real-desktop-mobile-checks
+          path: r17-review/*.png
+          if-no-files-found: warn
+          retention-days: 14

@@ -60,6 +60,30 @@ jobs:
           assert 'modelled' in logic
           print('Reference-faithful R16 HTML/CSS/JS integration validated')
           PY
+      - name: Validate Pakistan-wide UI, images and restored map controls (R17)
+        run: |
+          set -euo pipefail
+          node --check assets/r17-map.js
+          node --check assets/r17-home.js
+          python3 - <<'PY'
+          from pathlib import Path
+          home=Path('index.html').read_text()
+          page=Path('map.html').read_text()
+          css=Path('assets/r17.css').read_text()
+          code=Path('assets/r17-map.js').read_text()
+          assert 'assets/r17.css' in home and 'assets/r17-home.js' in home
+          assert 'assets/r17.css' in page and 'assets/r17-map.js' in page
+          assert 'Across Pakistan' in Path('assets/r17-home.js').read_text()
+          for name in ('national-islamabad.webp','national-lahore.webp','national-karachi.webp'):
+            pic=Path('assets')/name
+            assert pic.exists() and pic.stat().st_size>100000, f'High-res photo missing: {pic}'
+          assert 'CC BY-SA 4.0' in Path('assets/IMAGE_CREDITS.md').read_text()
+          for marker in ('r17-tools','r17-vehicle-open','r17-fullmap','#r17-tools-head'):
+            assert marker in css, marker
+          for marker in ('toggleFleet','openTools','openFullMap','cardObserver','r17-city-select'):
+            assert marker in code, marker
+          print('R17 countrywide photos, all-vehicles toggle, legacy tools and panel visibility checked')
+          PY
       - name: Test ZIP integrity
         run: unzip -t dist/ptp-site.zip | tail -1
       - name: Save verified release package
