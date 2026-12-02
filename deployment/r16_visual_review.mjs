@@ -6,7 +6,7 @@ await fs.mkdir(screenshotDir,{recursive:true});
 const chrome=process.env.CHROME_PATH||'/usr/bin/google-chrome';
 const browser=await chromium.launch({headless:true,executablePath:chrome,args:['--no-sandbox','--disable-dev-shm-usage']});
 async function shot(name,viewport,location,setup){
- const page=await browser.newPage({viewportSize:viewport,deviceScaleFactor:1,hasTouch:viewport.width<650});
+ const page=await browser.newPage({viewport,deviceScaleFactor:1,hasTouch:viewport.width<650,isMobile:viewport.width<650});
  const errors=[];page.on('pageerror',e=>errors.push(String(e.message).slice(0,250)));
  try{
   await page.goto(url+'/'+location,{waitUntil:'domcontentloaded',timeout:45000});
