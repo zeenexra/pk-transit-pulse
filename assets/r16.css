@@ -212,3 +212,9 @@ body.ptp-r16-home .brand span{font-size:13px;white-space:normal}
 body.ptp-r16-home .planner-hero{bottom:auto}
 body.ptp-r16-home .hero-copy p{font-size:11px!important}
 }
+
+/* Final visual QA: keep the hero subtitle fully above the search card. */
+@media(min-width:821px){
+body.ptp-r16-home .hero-copy h2{font-size:clamp(30px,3.02vw,43px)!important;line-height:1.02!important}
+body.ptp-r16-home .hero-copy p{font-size:14px!important;line-height:1.34;margin-top:3px}
+}
