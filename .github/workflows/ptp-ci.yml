@@ -47,4 +47,12 @@ jobs:
             $errors | ForEach-Object { Write-Error $_.Message }
             exit 1
           }
-          Write-Host 'PTP deployment script PowerShell syntax valid'
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path 'deployment/Enable-PTP-AutoDeploy.ps1').Path,
+            [ref]$tokens, [ref]$errors
+          ) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.Message }
+            exit 1
+          }
+          Write-Host 'PTP deployment and optional polling scripts have valid PowerShell syntax'
