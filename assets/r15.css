@@ -149,3 +149,28 @@ body.ptp-r15-map #ptpDock button[aria-expanded=true]{background:#e7f8eb;color:#0
  body.ptp-r15-map #ptpMapStatus{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){body.ptp-r15-home *,body.ptp-r15-map *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Override the older R14 absolute hero layout explicitly, including its dark
+   title ribbon and decorative background wave. */
+body.ptp-r15-home .hero:before,body.ptp-r15-home .hero:after{display:none}
+body.ptp-r15-home .hero-shell{padding:0!important;align-items:stretch}
+body.ptp-r15-home .hero-spotlight{z-index:0!important;inset:auto!important;padding:0!important;display:block;width:100%}
+body.ptp-r15-home .hero-picture{position:absolute!important;inset:0!important;display:block!important;aspect-ratio:auto!important;min-height:0;height:100%!important;width:100%;overflow:hidden}
+body.ptp-r15-home .hero-picture img{height:100%!important;width:100%!important;object-fit:cover!important;object-position:center!important}
+body.ptp-r15-home .hero-copy{width:min(700px,calc(100% - 55px));color:#fff!important;border-radius:0}
+body.ptp-r15-home .hero-copy h2{color:#fff}
+body.ptp-r15-home .hero-copy p{color:#e7f5eb}
+body.ptp-r15-home .planner-headline{background:transparent!important;color:#143f29;padding:0!important;border-radius:0;overflow:visible}
+body.ptp-r15-home .planner-headline:after{display:none}
+body.ptp-r15-home .planner-hero h1{color:#154c31}
+body.ptp-r15-home .planner-hero h1 svg{color:#0a7c44}
+body.ptp-r15-home .planner-body{padding:0!important}
+body.ptp-r15-home .quick{border-top:0;background:transparent;padding:0}
+body.ptp-r15-home .quick button,body.ptp-r15-home .quick a{border:0!important}
+@media(max-width:760px){
+ body.ptp-r15-home .hero-copy{position:absolute!important;inset:16px auto auto 16px!important;width:70%;padding:0!important}
+ body.ptp-r15-home .hero-spotlight{height:180px;min-height:180px;max-height:180px}
+ body.ptp-r15-home .hero-picture{height:100%!important;aspect-ratio:auto!important}
+ body.ptp-r15-home .hero-copy h2{font-size:clamp(22px,6vw,30px)}
+ body.ptp-r15-home .planner-hero{max-width:none;align-self:stretch}
+}
