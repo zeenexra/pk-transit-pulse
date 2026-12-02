@@ -56,3 +56,10 @@ jobs:
             exit 1
           }
           Write-Host 'PTP deployment and optional polling scripts have valid PowerShell syntax'
+      - name: Confirm ZipFile assembly loads in Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem -ErrorAction Stop
+          if (-not ([System.IO.Compression.ZipFile].GetMethod('OpenRead'))) {
+            throw 'ZipFile.OpenRead unavailable in Windows PowerShell 5.1'
+          }
